@@ -9,7 +9,23 @@
   {% if settings.bing_site_verification != blank %}<meta name="msvalidate.01" content="{{ settings.bing_site_verification }}">{% endif %}
   {% if settings.pinterest_site_verification != blank %}<meta name="p:domain_verify" content="{{ settings.pinterest_site_verification }}">{% endif %}
   <title>{% if template == 'index' %}MUNLER | Asymmetrical &amp; Full-Length Mirrors{% elsif page_title %}{% if page_title contains 'MUNLER' %}{{ page_title }}{% else %}{{ page_title }} | MUNLER{% endif %}{% else %}MUNLER{% endif %}</title>
+  {%- comment -%} Old duplicate collections: send visitors and Google to the main collection (Shopify URL redirects only fire once a collection is unpublished). {%- endcomment -%}
+  {%- assign _redir = '' -%}
+  {%- if template.name == 'collection' -%}
+    {%- case collection.handle -%}
+      {%- when 'frontpage' -%}{%- assign _redir = '/collections/all' -%}
+      {%- when 'the-brook-mirror' -%}{%- assign _redir = '/collections/wall-mirrors' -%}
+      {%- when 'the-brook-mirror-copy' -%}{%- assign _redir = '/collections/full-length-mirrors' -%}
+      {%- when 'the-base-edit' -%}{%- assign _redir = '/collections/furniture' -%}
+    {%- endcase -%}
+  {%- endif -%}
+  {%- if _redir != '' -%}
+  <meta http-equiv="refresh" content="0; url={{ _redir }}">
+  <script>location.replace('{{ _redir }}');</script>
+  <link rel="canonical" href="{{ shop.url }}{{ _redir }}">
+  {%- else %}
   <link rel="canonical" href="{{ canonical_url }}">
+  {%- endif %}
 
   <!-- Favicon -->
   {% if settings.favicon %}
