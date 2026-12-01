@@ -1,41 +1,79 @@
-{%- assign banner_src = 'collection-full-length.webp' | asset_url -%}
-{% render 'page-hero', img: banner_src, title: blog.title, img_position: 'center 88%' %}
-
 <style>
-  .blog-body{padding:5rem var(--gutter) 6rem}
-  .blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:3rem 2.4rem;max-width:1200px;margin:0 auto}
-  .blog-card{display:flex;flex-direction:column}
-  .blog-card-imgwrap{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--color-light);margin-bottom:1.4rem}
-  .blog-card-img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s var(--ease-out)}
-  .blog-card:hover .blog-card-img{transform:scale(1.04)}
-  .blog-card-meta{font-family:var(--font-sans);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--color-gold);margin-bottom:.7rem}
-  .blog-card-title{font-family:var(--font-serif);font-size:1.5rem;font-weight:400;line-height:1.25;margin-bottom:.8rem;color:var(--color-dark)}
-  .blog-card:hover .blog-card-title{color:var(--color-gold)}
-  .blog-card-excerpt{font-family:var(--font-sans);font-size:.9rem;font-weight:300;line-height:1.8;color:var(--color-mid);margin-bottom:1rem}
-  .blog-card-link{font-family:var(--font-sans);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--color-dark);text-decoration:none;border-bottom:1px solid var(--color-dark);padding-bottom:3px;align-self:flex-start}
+  .jr{padding:calc(var(--header-h) + 34px) 0 0}
+  .jr-mast{text-align:center;padding:4.5rem var(--gutter) 3.6rem;border-bottom:1px solid var(--color-border);margin:0 var(--gutter)}
+  .jr-mast-kicker{font-family:var(--font-sans);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--color-gold-dark);margin-bottom:1.2rem}
+  .jr-mast-title{font-family:var(--font-serif);font-size:clamp(3rem,7vw,5.6rem);font-weight:400;line-height:1;letter-spacing:-.02em;color:var(--color-dark)}
+  .jr-mast-intro{font-family:var(--font-serif);font-style:italic;font-weight:300;font-size:clamp(1.1rem,1.4vw,1.3rem);line-height:1.5;color:#3b3631;max-width:34em;margin:1.4rem auto 0}
+  .jr-body{max-width:1280px;margin:0 auto;padding:4rem var(--gutter) 6rem}
+  .jr-feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center;color:inherit;text-decoration:none;margin-bottom:5rem;padding-bottom:5rem;border-bottom:1px solid var(--color-border)}
+  .jr-feature-img{display:block;aspect-ratio:4/5;max-height:82vh;overflow:hidden;background:var(--color-light)}
+  .jr-feature-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
+  .jr-feature:hover .jr-feature-img img{transform:scale(1.03)}
+  .jr-kicker{display:block;font-family:var(--font-sans);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--color-gold-dark);margin-bottom:1rem}
+  .jr-feature-title{display:block;font-family:var(--font-serif);font-size:clamp(2rem,3.6vw,3.3rem);font-weight:400;line-height:1.08;letter-spacing:-.015em;color:var(--color-dark);margin-bottom:1.4rem;text-wrap:balance}
+  .jr-feature-dek{display:block;font-family:var(--font-serif);font-size:1.18rem;line-height:1.6;color:#3b3631;margin-bottom:2rem}
+  .jr-more{display:inline-block;font-family:var(--font-sans);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--color-dark);border-bottom:1px solid var(--color-gold);padding-bottom:3px}
+  .jr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4rem 2.6rem}
+  .jr-card{display:block;color:inherit;text-decoration:none}
+  .jr-card-img{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--color-light);margin-bottom:1.3rem}
+  .jr-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-out)}
+  .jr-card:hover .jr-card-img img{transform:scale(1.035)}
+  .jr-card-title{display:block;font-family:var(--font-serif);font-size:1.45rem;font-weight:400;line-height:1.22;color:var(--color-dark);margin-bottom:.7rem;text-wrap:balance}
+  .jr-card-dek{display:block;font-family:var(--font-serif);font-size:1rem;line-height:1.6;color:var(--color-mid)}
+  .jr-meta{display:block;font-family:var(--font-sans);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--color-mid);margin-top:.9rem}
   .blog-empty{text-align:center;padding:5rem 0;color:var(--color-mid)}
+  @media(max-width:999px){.jr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 1.6rem}}
+  @media(max-width:760px){
+    .jr-mast{padding:3rem 0 2.4rem}
+    .jr-body{padding-top:2.6rem}
+    .jr-feature{grid-template-columns:1fr;gap:1.6rem;margin-bottom:3rem;padding-bottom:3rem}
+    .jr-feature-img{margin:0 calc(-1 * var(--gutter))}
+    .jr-grid{grid-template-columns:1fr 1fr;gap:2.4rem 1rem}
+    .jr-card-title{font-size:1.1rem}
+    .jr-card-dek{display:none}
+  }
 </style>
 
-<section class="blog-body">
+<section class="jr">
+  <header class="jr-mast">
+    <p class="jr-mast-kicker">MUNLER</p>
+    <h1 class="jr-mast-title">The Journal</h1>
+    <p class="jr-mast-intro">Ideas, guides and quiet notes on living with mirrors: where to hang them, how to size them, and what they do for a room.</p>
+  </header>
+
+  <div class="jr-body">
   {% if blog.articles_count == 0 %}
     <p class="blog-empty">No articles published yet. Check back soon.</p>
   {% else %}
-    {% paginate blog.articles by 9 %}
-    <div class="blog-grid">
-      {% for article in blog.articles %}
-        <article class="blog-card">
-          <a href="{{ article.url }}" class="blog-card-imgwrap" aria-label="{{ article.title | escape }}">
-            {% if article.image %}
-              <img src="{{ article.image | img_url: '600x' }}" alt="{{ article.image.alt | default: article.title }}" class="blog-card-img" width="600" height="750" loading="lazy">
-            {% endif %}
-          </a>
-          <p class="blog-card-meta">{{ article.published_at | date: '%B %d, %Y' }}{% if article.tags.size > 0 %} · {{ article.tags.first }}{% endif %}</p>
-          <h2 class="blog-card-title"><a href="{{ article.url }}" style="color:inherit;text-decoration:none">{{ article.title }}</a></h2>
-          <p class="blog-card-excerpt">{{ article.excerpt_or_content | strip_html | truncate: 140 }}</p>
-          <a href="{{ article.url }}" class="blog-card-link">Read more</a>
-        </article>
-      {% endfor %}
-    </div>
+    {% paginate blog.articles by 13 %}
+    {%- for article in blog.articles -%}
+      {%- assign k = 'Guides' -%}
+      {%- if article.title contains 'Ideas' -%}{%- assign k = 'Ideas' -%}{%- elsif article.tags contains 'Trends' -%}{%- assign k = 'Trends' -%}{%- elsif article.tags contains 'Craftsmanship' -%}{%- assign k = 'Materials' -%}{%- endif -%}
+      {%- assign words = article.content | strip_html | split: ' ' | size -%}
+      {%- assign mins = words | divided_by: 200 | at_least: 1 -%}
+      {%- if forloop.first and paginate.current_page == 1 -%}
+        <a class="jr-feature" href="{{ article.url }}">
+          <span class="jr-feature-img">{% if article.image %}<img src="{{ article.image | img_url: '1000x' }}" srcset="{{ article.image | img_url: '600x' }} 600w, {{ article.image | img_url: '1000x' }} 1000w, {{ article.image | img_url: '1400x' }} 1400w" sizes="(max-width: 760px) 100vw, 55vw" alt="{{ article.image.alt | default: article.title | escape }}" width="1000" height="1250" loading="eager">{% endif %}</span>
+          <span>
+            <span class="jr-kicker">Latest · {{ k }}</span>
+            <span class="jr-feature-title">{{ article.title }}</span>
+            <span class="jr-feature-dek">{{ article.excerpt_or_content | strip_html | truncate: 200 }}</span>
+            <span class="jr-more">Read the story · {{ mins }} min</span>
+          </span>
+        </a>
+        <div class="jr-grid">
+      {%- else -%}
+        {%- if forloop.first -%}<div class="jr-grid">{%- endif -%}
+        <a class="jr-card" href="{{ article.url }}">
+          <span class="jr-card-img">{% if article.image %}<img src="{{ article.image | img_url: '600x' }}" srcset="{{ article.image | img_url: '400x' }} 400w, {{ article.image | img_url: '600x' }} 600w, {{ article.image | img_url: '800x' }} 800w" sizes="(max-width: 760px) 50vw, (max-width: 999px) 45vw, 400px" alt="{{ article.image.alt | default: article.title | escape }}" width="600" height="750" loading="lazy">{% endif %}</span>
+          <span class="jr-kicker">{{ k }}</span>
+          <span class="jr-card-title">{{ article.title }}</span>
+          <span class="jr-card-dek">{{ article.excerpt_or_content | strip_html | truncate: 120 }}</span>
+          <span class="jr-meta">{{ article.published_at | date: '%-d %B %Y' }} · {{ mins }} min read</span>
+        </a>
+      {%- endif -%}
+      {%- if forloop.last -%}</div>{%- endif -%}
+    {%- endfor -%}
 
     {% if paginate.pages > 1 %}
     <div class="pagination" style="margin-top:4rem">
@@ -50,4 +88,5 @@
     {% endif %}
     {% endpaginate %}
   {% endif %}
+  </div>
 </section>
