@@ -342,11 +342,12 @@
   <div class="photo-marquee-track">
     {%- assign look_files = 'look-01,look-02,look-03,look-05,look-06,look-07,look-08,look-09,look-10,look-11,look-12,look-13,look-14' | split: ',' -%}
     {%- assign look_types = 'b,s,b,b,s,b,s,b,b,b,s,s,b' | split: ',' -%}
+    {%- assign look_alts = 'Brook asymmetrical wall mirror above a walnut and marble bathroom vanity|Solenne wavy champagne gold floor mirror in a bright bedroom with an oak bench|Brook asymmetrical mirror above a fluted console in a hallway|Brook organic wall mirror above a tiled fireplace in a living room|Solenne champagne gold full-length mirror leaning on a sunlit plaster wall|Brook asymmetrical mirror above a floating stone vanity with a black wall light|Solenne champagne gold floor mirror leaning beside the bed in a calm bedroom|Brook asymmetrical mirror above a rattan cabinet in an entrance hall|Two Brook mirrors hung side by side in a long hallway with paper lanterns|Brook organic mirror on a travertine wall above a bathroom vanity|Solenne wavy champagne gold mirror catching afternoon light through linen curtains|Solenne champagne gold floor mirror in a pink plaster living room|Brook asymmetrical mirror above a sideboard in a dining room' | split: '|' -%}
     {%- for pass in (1..2) -%}
       {%- for f in look_files -%}
         {%- assign t = look_types[forloop.index0] -%}
         {%- if t == 's' -%}{%- assign look_url = _url_solenne -%}{%- assign look_name = 'Solenne Mirror' -%}{%- else -%}{%- assign look_url = _url_brook_gold -%}{%- assign look_name = 'Brook Mirror' -%}{%- endif -%}
-    <a href="{{ look_url }}" class="photo-marquee-item"{% if pass == 2 %} aria-hidden="true" tabindex="-1"{% endif %}><img src="{{ f | append: '.webp' | asset_url }}" alt="{% if pass == 1 %}{{ look_name }} in a styled interior{% endif %}" width="640" height="857" loading="lazy"><span class="photo-marquee-label">{{ look_name }}</span></a>
+    <a href="{{ look_url }}" class="photo-marquee-item"{% if pass == 2 %} aria-hidden="true" tabindex="-1"{% endif %}><img src="{{ f | append: '.webp' | asset_url }}" alt="{% if pass == 1 %}{{ look_alts[forloop.index0] }}{% endif %}" width="640" height="857" loading="lazy"><span class="photo-marquee-label">{{ look_name }}</span></a>
       {%- endfor -%}
     {%- endfor %}
   </div>

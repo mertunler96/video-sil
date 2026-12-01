@@ -4,7 +4,7 @@
   <meta name="facebook-domain-verification" content="2uobhcxudi6hrx7w06ja4usk2zjihz" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="{% if template == 'index' %}Premium asymmetrical and full-length mirrors with stainless steel frames and copper-free, lead-free glass. Free UK delivery. Crafted for the extraordinary home.{% else %}{{ page_description | default: shop.description | default: 'Stainless steel frames and ecological mirrors. Crafted for the extraordinary home.' }}{% endif %}">
+  <meta name="description" content="{% if template == 'index' %}Premium asymmetrical and full-length mirrors with stainless steel frames and copper-free, lead-free glass. Free UK delivery. Crafted for the extraordinary home.{% else %}{{ page_description | default: shop.description | default: 'Stainless steel framed mirrors with copper-free, lead-free glass. Crafted for the extraordinary home.' }}{% endif %}">
   <meta name="google-site-verification" content="{{ settings.google_site_verification | default: 'exJl5lQDjCnemV41M1dhpCzTHevOF8ampm6GFkfMYaY' }}">
   {% if settings.bing_site_verification != blank %}<meta name="msvalidate.01" content="{{ settings.bing_site_verification }}">{% endif %}
   {% if settings.pinterest_site_verification != blank %}<meta name="p:domain_verify" content="{{ settings.pinterest_site_verification }}">{% endif %}
@@ -28,7 +28,7 @@
   {% if template == 'index' %}
     <meta property="og:type" content="website">
     <meta property="og:title" content="MUNLER | Asymmetrical &amp; Full-Length Mirrors">
-    <meta property="og:description" content="{{ shop.description | default: 'Stainless steel frames and ecological mirrors. Crafted for the extraordinary home.' | escape }}">
+    <meta property="og:description" content="{{ shop.description | default: 'Stainless steel framed mirrors with copper-free, lead-free glass. Crafted for the extraordinary home.' | escape }}">
     {% if settings.share_image %}<meta property="og:image" content="https:{{ settings.share_image | img_url: '1200x630' }}">{% else %}<meta property="og:image" content="{{ default_share_image }}">{% endif %}
   {% elsif template contains 'product' %}
     <meta property="og:type" content="product">
@@ -45,7 +45,7 @@
   {% else %}
     <meta property="og:type" content="website">
     <meta property="og:title" content="{% if page_title %}{{ page_title | escape }} | MUNLER{% else %}MUNLER{% endif %}">
-    <meta property="og:description" content="{{ page_description | default: shop.description | default: 'Stainless steel frames and ecological mirrors. Crafted for the extraordinary home.' | escape }}">
+    <meta property="og:description" content="{{ page_description | default: shop.description | default: 'Stainless steel framed mirrors with copper-free, lead-free glass. Crafted for the extraordinary home.' | escape }}">
     {% if settings.share_image %}<meta property="og:image" content="https:{{ settings.share_image | img_url: '1200x630' }}">{% else %}<meta property="og:image" content="{{ default_share_image }}">{% endif %}
   {% endif %}
   <meta property="og:image:width" content="1200">
@@ -55,7 +55,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@munleruk">
   <meta name="twitter:title" content="{% if template == 'index' %}MUNLER | Asymmetrical &amp; Full-Length Mirrors{% elsif page_title %}{{ page_title | escape }} | MUNLER{% else %}MUNLER{% endif %}">
-  <meta name="twitter:description" content="{{ page_description | default: shop.description | default: 'Stainless steel frames and ecological mirrors. Crafted for the extraordinary home.' | escape }}">
+  <meta name="twitter:description" content="{{ page_description | default: shop.description | default: 'Stainless steel framed mirrors with copper-free, lead-free glass. Crafted for the extraordinary home.' | escape }}">
   {% if template contains 'product' and product.featured_image %}
     <meta name="twitter:image" content="https:{{ product.featured_image | img_url: '1200x628' }}">
   {% elsif settings.share_image %}
@@ -126,10 +126,12 @@
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "{{ shop.url }}/#organization",
     "name": "MUNLER",
+    "alternateName": "Munler",
     "url": "{{ shop.url }}",
-    {% if settings.share_image %}"logo": "https:{{ settings.share_image | img_url: '600x' }}",{% endif %}
-    "description": {{ shop.description | default: 'Stainless steel frames and ecological mirrors. Crafted for the extraordinary home.' | json }},
+    "logo": "https:{{ 'favicon.png' | asset_url }}",
+    "description": {{ shop.description | default: 'Stainless steel framed mirrors with copper-free, lead-free glass. Crafted for the extraordinary home.' | json }},
     "contactPoint": {
       "@type": "ContactPoint",
       "email": "info@munler.co.uk",
@@ -142,6 +144,16 @@
       "https://pinterest.com/munleruk",
       "https://tiktok.com/@munleruk"
     ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "MUNLER",
+    "alternateName": ["Munler", "munler.co.uk"],
+    "url": "{{ shop.url }}/",
+    "publisher": { "@id": "{{ shop.url }}/#organization" }
   }
   </script>
   {% endif %}
