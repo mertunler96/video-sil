@@ -25,11 +25,27 @@
         </picture>
         <div class="hero-overlay"></div>
       </div>
-      <div class="hero-content" data-bf-phase="pre post">
-        <h1 class="hero-title">The same craft<br><em>New prices, for good</em></h1>
-        <p class="hero-desc">Brook from &pound;149 &middot; Solenne &pound;499</p>
+      <div class="hero-content" data-bf-phase="pre post" data-show-until="2026-12-18T23:59:59Z">
+        <h1 class="hero-title">A mirror<br><em>for Christmas</em></h1>
+        <p class="hero-desc">Order by 18 December for Christmas delivery. Free UK delivery.</p>
         <a href="#products" class="btn btn-light">Shop the Collection</a>
       </div>
+      <div class="hero-content" data-bf-phase="pre post" data-show-from="2026-12-19T00:00:00Z" style="display:none">
+        <h2 class="hero-title">Sculptural mirrors<br><em>made to be kept</em></h2>
+        <p class="hero-desc">Designed in London. Free UK delivery and a five-year warranty.</p>
+        <a href="#products" class="btn btn-light">Shop the Collection</a>
+      </div>
+      <script>
+        (function () {
+          // Christmas message until 18 December, then a neutral slide (device clock is fine here)
+          var now = Date.now();
+          document.querySelectorAll('[data-show-until],[data-show-from]').forEach(function (el) {
+            var u = el.getAttribute('data-show-until'), f = el.getAttribute('data-show-from');
+            var on = (!u || now <= Date.parse(u)) && (!f || now >= Date.parse(f));
+            el.style.display = on ? '' : 'none';
+          });
+        })();
+      </script>
       <div class="hero-content bf-off" data-bf-phase="sale">
         <h2 class="hero-title">Black Friday<br><em>Up to 20% off</em></h2>
         <p class="hero-desc">Brook from &pound;134 &middot; Solenne &pound;399 &middot; Until 30 November</p>
