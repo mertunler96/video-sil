@@ -1532,6 +1532,15 @@
 }
 
 .pinfo-stock { color: #4F6048; }
+.pinfo-london {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    color: var(--color-mid);
+    margin: -0.85rem 0 0;
+    padding-left: calc(7px + 0.5rem);
+}
 .pinfo-stock-dot { background: #5E7A5A; box-shadow: 0 0 0 3px rgba(94, 122, 90, 0.18); }
 
 .klarna-line { text-align: center; margin: 0.25rem 0 0; }
