@@ -52,6 +52,10 @@
   {% if has_sale %}
     <p class="page-hero-sale">Up to {{ max_sale_pct }}% off, until {{ sale_ends }}</p>
   {% endif %}
+  {%- assign xmas_today = 'now' | date: '%Y%m%d' | plus: 0 -%}
+  {% if has_sale == false and xmas_today >= 20261209 and xmas_today <= 20261218 and collection.handle != 'all' %}
+    <p class="page-hero-sale">Christmas prices, until 18 December</p>
+  {% endif %}
   {% if collection.handle == 'all' %}
     <p class="page-hero-desc">Premium mirrors and furniture, crafted for the extraordinary home.</p>
   {% elsif collection.description != blank %}

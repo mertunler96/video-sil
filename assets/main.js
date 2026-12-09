@@ -72,18 +72,21 @@
     })();
 
     // ── Black Friday phases ──────────────────────────────────
-    // Before 17 Nov: 'pre'. 17-30 Nov: 'sale'. From 1 Dec: 'post'. Elements with
+    // Before 17 Nov: 'pre'. 17-30 Nov: 'sale'. 9-18 Dec: 'xmas'. Otherwise from 1 Dec: 'post'. Elements with
     // data-bf-phase show only in the phases they list. Uses the shop's server clock.
     // Test any phase with ?bf_now=2026-11-18 in the address.
     (function () {
         var SALE_START = Date.parse('2026-11-17T00:00:00Z');
         var SALE_END   = Date.parse('2026-12-01T00:00:00Z');
+        // Christmas prices window (phase 'xmas'): 9 Dec 14:00 to 18 Dec 23:59:59 GMT
+        var XMAS_START = Date.parse('2026-12-09T14:00:00Z');
+        var XMAS_END   = Date.parse('2026-12-19T00:00:00Z');
         var forced = (window.location.search.match(/[?&]bf_now=([^&]+)/) || [])[1];
         forced = forced ? Date.parse(decodeURIComponent(forced)) : NaN;
         var skew = 0;
         function apply() {
             var now = isNaN(forced) ? Date.now() + skew : forced;
-            var phase = now < SALE_START ? 'pre' : (now < SALE_END ? 'sale' : 'post');
+            var phase = now < SALE_START ? 'pre' : (now < SALE_END ? 'sale' : ((now >= XMAS_START && now < XMAS_END) ? 'xmas' : 'post'));
             document.querySelectorAll('[data-bf-phase]').forEach(function (el) {
                 var on = (' ' + el.getAttribute('data-bf-phase') + ' ').indexOf(' ' + phase + ' ') !== -1;
                 el.classList.toggle('bf-off', !on);
