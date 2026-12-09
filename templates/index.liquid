@@ -20,8 +20,14 @@
     <div class="hero-slide hero-slide--mirrors is-active">
       <div class="hero-media">
         <picture>
-          <source media="(max-width: 900px)" srcset="{{ 'hero-mirrors-mobile.jpg' | asset_url }}">
+          {%- assign hero_today1 = 'now' | date: '%Y%m%d' | plus: 0 -%}
+          {%- if hero_today1 <= 20270228 -%}{%- assign hero_m = 'hero-winter-mobile.jpg' -%}{%- else -%}{%- assign hero_m = 'hero-mirrors-mobile.jpg' -%}{%- endif -%}
+          <source media="(max-width: 900px)" srcset="{{ hero_m | asset_url }}">
+          {%- if hero_today1 <= 20270228 -%}
+          <img src="{{ 'hero-winter.jpg' | asset_url }}" alt="MUNLER mirrors in gold and black leaning against the dark timber wall of a snowy cabin porch" class="hero-img hero-img--winter" width="2000" height="1125" fetchpriority="high">
+          {%- else -%}
           <img src="{{ 'hero-mirrors.jpg' | asset_url }}" alt="MUNLER mirrors in gold and black leaning against a walnut panelled wall" class="hero-img" width="2000" height="1116" fetchpriority="high">
+          {%- endif -%}
         </picture>
         <div class="hero-overlay"></div>
       </div>
@@ -54,9 +60,17 @@
     </div>
     <div class="hero-slide hero-slide--video">
       <div class="hero-media">
+        {%- comment -%} Christmas video until 26 December 2026, then the regular hero video comes back by itself {%- endcomment -%}
+        {%- assign hero_today = 'now' | date: '%Y%m%d' | plus: 0 -%}
+        {%- if hero_today <= 20261226 -%}
+          {%- assign hero_vid = 'hero-xmas.mp4' -%}{%- assign hero_poster = 'hero-xmas-poster.jpg' -%}
+          {%- assign hero_vid_m = 'hero-xmas-mobile.mp4' -%}{%- assign hero_poster_m = 'hero-xmas-mobile-poster.jpg' -%}
+        {%- else -%}
+          {%- assign hero_vid = 'hero.mp4' -%}{%- assign hero_poster = 'hero-poster.jpg' -%}
+        {%- endif -%}
         <video class="hero-video" data-hero-video muted loop playsinline preload="none"
-               poster="{{ 'hero-poster.jpg' | asset_url }}">
-          <source src="{{ 'hero.mp4' | asset_url }}" type="video/mp4">
+               poster="{{ hero_poster | asset_url }}"{% if hero_vid_m %} data-mobile-src="{{ hero_vid_m | asset_url }}" data-mobile-poster="{{ hero_poster_m | asset_url }}"{% endif %}>
+          <source src="{{ hero_vid | asset_url }}" type="video/mp4">
         </video>
         <div class="hero-overlay"></div>
       </div>

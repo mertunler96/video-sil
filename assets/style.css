@@ -606,6 +606,8 @@ p {
 
 @media (min-width: 901px) {
     .hero-slide--mirrors .hero-content { margin-left: auto; }
+    /* Kis gorseli: dar ekranlarda soldan kirp, yazi bos ahsap duvarda kalsin */
+    .hero-slide--mirrors .hero-img--winter { object-position: right center; }
     .hero-slide--mirrors .hero-title { font-size: clamp(2.6rem, 3.5vw, 3.5rem); }
     .hero-slide--mirrors .hero-overlay {
         background: linear-gradient(

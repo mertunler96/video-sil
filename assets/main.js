@@ -373,9 +373,23 @@
             resetSliderTimer();
         }
 
+        // Fotograf slayti 8 sn kalir. Video slayti video sonuna kadar kalir
+        // (sure henuz bilinmiyorsa video bilgisi yuklenince yeniden hesaplanir).
         function resetSliderTimer() {
-            clearInterval(sliderTimer);
-            sliderTimer = setInterval(function () { goToSlide(activeSlide + 1); }, 8000);
+            clearTimeout(sliderTimer);
+            var bekle = 8000;
+            var vid = heroSlideEls[activeSlide].querySelector('video');
+            if (vid) {
+                if (vid.duration && isFinite(vid.duration)) {
+                    bekle = Math.max(8000, vid.duration * 1000 + 300);
+                } else {
+                    vid.addEventListener('loadedmetadata', function () {
+                        if (vid.closest('.hero-slide') === heroSlideEls[activeSlide]) { resetSliderTimer(); }
+                    }, { once: true });
+                    bekle = 15000;
+                }
+            }
+            sliderTimer = setTimeout(function () { goToSlide(activeSlide + 1); }, bekle);
         }
 
         var prevBtn = document.querySelector('.hero-arrow--prev');
@@ -416,6 +430,12 @@
         // gecis geldiginde video hazir olur.
         var heroVideo = document.querySelector('video[data-hero-video]');
         if (heroVideo) {
+            // Telefonda dikey video varsa onu kullan (yatay video telefonda kesiliyor)
+            if (heroVideo.dataset.mobileSrc && window.matchMedia('(max-width: 900px)').matches) {
+                var kaynak = heroVideo.querySelector('source');
+                if (kaynak) { kaynak.src = heroVideo.dataset.mobileSrc; }
+                if (heroVideo.dataset.mobilePoster) { heroVideo.poster = heroVideo.dataset.mobilePoster; }
+            }
             var heroVideoHazirla = function () {
                 heroVideo.preload = 'auto';
                 heroVideo.load();
