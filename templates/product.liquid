@@ -463,6 +463,8 @@
               </button>
             </div>
             </div>
+            {%- comment -%} Apple Pay / Shop Pay / Google Pay, whichever the device offers. Phones only, see product.css. {%- endcomment -%}
+            <div class="pdp-express">{{ form | payment_button }}</div>
           {% endform %}
 
           {% comment %}
@@ -1100,7 +1102,11 @@
       // the fourth photograph highlights a thumbnail nobody can see.
       var railEl = document.getElementById('gallery-thumbs');
       var active = thumbBtns[index];
-      if (railEl && active) {
+      if (railEl && active && railEl.scrollWidth > railEl.clientWidth + 4) {
+        var l = active.offsetLeft - railEl.offsetLeft, r = l + active.offsetWidth;
+        if (l < railEl.scrollLeft) railEl.scrollTo({ left: l, behavior: 'smooth' });
+        else if (r > railEl.scrollLeft + railEl.clientWidth) railEl.scrollTo({ left: r - railEl.clientWidth, behavior: 'smooth' });
+      } else if (railEl && active) {
         var t = active.offsetTop, bttm = t + active.offsetHeight;
         if (t < railEl.scrollTop) railEl.scrollTo({ top: t, behavior: 'smooth' });
         else if (bttm > railEl.scrollTop + railEl.clientHeight) railEl.scrollTo({ top: bttm - railEl.clientHeight, behavior: 'smooth' });
