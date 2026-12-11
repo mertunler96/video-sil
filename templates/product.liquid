@@ -86,22 +86,6 @@
         <span class="bc-sep">/</span>
         <span>{% if product.title contains '–' %}{{ product.title | split: '–' | first | strip }}{% else %}{{ product.title }}{% endif %}</span>
       </nav>
-      {%- comment -%}
-        Phones only: the breadcrumb row was the only thing between the header and
-        the photograph, and half of mobile visitors left before scrolling to the
-        name and price. This row takes its place and mirrors #pinfo-price and
-        #pinfo-was, so it follows variant changes.
-      {%- endcomment -%}
-      {%- assign tl_m = product.title | downcase -%}
-      {%- if tl_m contains 'brook' -%}{%- assign m_name = 'The Brook Mirror' -%}
-      {%- elsif tl_m contains 'solenne' -%}{%- assign m_name = 'The Solenne Mirror' -%}
-      {%- elsif product.title contains '–' -%}{%- assign m_name = product.title | split: '–' | first | strip -%}
-      {%- else -%}{%- assign m_name = product.title -%}{%- endif -%}
-      {%- assign msv = product.selected_or_first_available_variant -%}
-      <div class="pdp-mtop" aria-hidden="true">
-        <span class="pdp-mtop-name">{{ m_name }}</span>
-        <span class="pdp-mtop-price"><s class="pdp-mtop-was"{% unless msv.compare_at_price > msv.price %} hidden{% endunless %}>{% if msv.compare_at_price > msv.price %}{{ msv.compare_at_price | money }}{% endif %}</s> <span class="pdp-mtop-now">{{ msv.price | money }}</span></span>
-      </div>
     </div>
   </div>
 
@@ -1358,21 +1342,5 @@
     });
   }
 
-})();
-</script>
-
-<script>
-(function(){
-  var top = document.querySelector('.pdp-mtop'); if(!top) return;
-  var now = top.querySelector('.pdp-mtop-now'), was = top.querySelector('.pdp-mtop-was');
-  var p = document.getElementById('pinfo-price'), w = document.getElementById('pinfo-was');
-  function sync(){
-    if(p) now.textContent = p.textContent.trim();
-    if(w){ var hid = w.hidden || !w.textContent.trim(); was.hidden = hid; was.textContent = hid ? '' : w.textContent.trim(); }
-  }
-  if(window.MutationObserver){
-    var mo = new MutationObserver(sync);
-    [p, w].forEach(function(el){ if(el) mo.observe(el, {childList:true, characterData:true, subtree:true, attributes:true}); });
-  }
 })();
 </script>
