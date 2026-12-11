@@ -145,7 +145,7 @@
             <div class="gallery-track" id="gallery-track">
               {%- for image in product.images -%}
               {%- comment -%} Same 1000x file the gallery script preloads, so every slide is already in cache and nothing pops in mid-swipe. {%- endcomment -%}
-              <img src="{{ image | img_url: '1000x' }}" alt="{{ image.alt | default: product.title }}" width="800" height="1000" decoding="async" draggable="false">
+              <img src="{{ image | img_url: '1000x' }}" alt="{{ image.alt | default: product.title }}" width="800" height="1000" decoding="async" draggable="false"{% if forloop.first %} class="is-current"{% endif %}>
               {%- endfor -%}
             </div>
           </div>
@@ -1159,6 +1159,9 @@
         var i = Math.max(0, Math.min(thumbBtns.length - 1, Math.round(track.scrollLeft / w)));
         if (i === currentIndex) return;
         currentIndex = i;
+        // Soft hand-over, as in Shopify's Horizon gallery: the outgoing photo fades
+        // out and the incoming one fades in while the track glides.
+        Array.prototype.forEach.call(track.children, function(el, k){ el.classList.toggle('is-current', k === i); });
         thumbBtns.forEach(function(btn, k){ btn.classList.toggle('active', k === i); });
         dots.forEach(function(dot, k){ dot.classList.toggle('active', k === i); });
         var railEl = document.getElementById('gallery-thumbs'), active = thumbBtns[i];

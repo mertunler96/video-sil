@@ -1731,7 +1731,10 @@
         scroll-snap-align: center;
         user-select: none;
         -webkit-user-drag: none;
+        opacity: 0;
+        transition: opacity 0.5s ease-in-out;
     }
+    .gallery-track img.is-current { opacity: 1; }
     .gallery-arrow { display: none !important; }
     .gallery-3d { aspect-ratio: 4 / 5; }
 
@@ -1775,3 +1778,6 @@
     .feature-checklist li { font-size: 0.8rem; line-height: 1.4; }
 }
 
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+    .gallery-track img { opacity: 1; transition: none; }
+}
