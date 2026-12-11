@@ -144,10 +144,8 @@
             {%- endcomment -%}
             <div class="gallery-track" id="gallery-track">
               {%- for image in product.images -%}
-              <img src="{{ image | img_url: '1000x' }}"
-                   srcset="{{ image | img_url: '480x' }} 480w, {{ image | img_url: '800x' }} 800w, {{ image | img_url: '1000x' }} 1000w"
-                   sizes="100vw" alt="{{ image.alt | default: product.title }}" width="800" height="1000"
-                   {% unless forloop.first %}loading="lazy"{% endunless %} draggable="false">
+              {%- comment -%} Same 1000x file the gallery script preloads, so every slide is already in cache and nothing pops in mid-swipe. {%- endcomment -%}
+              <img src="{{ image | img_url: '1000x' }}" alt="{{ image.alt | default: product.title }}" width="800" height="1000" decoding="async" draggable="false">
               {%- endfor -%}
             </div>
           </div>
@@ -1161,7 +1159,6 @@
         var i = Math.max(0, Math.min(thumbBtns.length - 1, Math.round(track.scrollLeft / w)));
         if (i === currentIndex) return;
         currentIndex = i;
-        mainImg.src = images[i]; mainImg.removeAttribute('srcset');
         thumbBtns.forEach(function(btn, k){ btn.classList.toggle('active', k === i); });
         dots.forEach(function(dot, k){ dot.classList.toggle('active', k === i); });
         var railEl = document.getElementById('gallery-thumbs'), active = thumbBtns[i];
