@@ -1,0 +1,383 @@
+{% comment %}The Wall v2 (11 Dec 2026 preview): five mirrors true to scale, living reflections, wall colours, size lines.
+Images: assets/wall-<colour>*.webp from Site_Render/scene_wall2.py. Built by Site_Render/the_wall/mk_wall2.py (edit wall2.css / wall2.js there, then regenerate).{% endcomment %}
+<section class="the-wall" id="the-wall" data-wall="plaster" aria-label="The Wall">
+  <div class="wl-head reveal">
+    <span class="section-label">The Wall</span>
+    <h2 class="wl-title">Every mirror, true to scale</h2>
+    <p class="wl-hint"><span class="wl-hint-d">Hover over a mirror for its size and price. Move across the wall and watch the reflections change.</span><span class="wl-hint-m">Tap a mirror for its size and price. Swipe along the wall.</span></p>
+  </div>
+  <div class="wl-scroll">
+    <div class="wl-stage">
+      <div class="wl-inner">
+        <img class="wl-base is-active" data-c="plaster" srcset="{{ 'wall-plaster-1440.webp' | asset_url }} 1440w, {{ 'wall-plaster.webp' | asset_url }} 2880w" src="{{ 'wall-plaster.webp' | asset_url }}" sizes="(max-width: 900px) 230vw, 100vw" width="2880" height="1200" loading="lazy" alt="Five MUNLER mirrors on one plaster wall: the Brook in champagne gold and matte black, each in two sizes, and the Solenne floor mirror"><img class="wl-base" data-c="chalk" data-srcset="{{ 'wall-chalk-1440.webp' | asset_url }} 1440w, {{ 'wall-chalk.webp' | asset_url }} 2880w" sizes="(max-width: 900px) 230vw, 100vw" width="2880" height="1200" alt="" aria-hidden="true"><img class="wl-base" data-c="blush" data-srcset="{{ 'wall-blush-1440.webp' | asset_url }} 1440w, {{ 'wall-blush.webp' | asset_url }} 2880w" sizes="(max-width: 900px) 230vw, 100vw" width="2880" height="1200" alt="" aria-hidden="true"><img class="wl-base" data-c="mushroom" data-srcset="{{ 'wall-mushroom-1440.webp' | asset_url }} 1440w, {{ 'wall-mushroom.webp' | asset_url }} 2880w" sizes="(max-width: 900px) 230vw, 100vw" width="2880" height="1200" alt="" aria-hidden="true"><img class="wl-base" data-c="clay" data-srcset="{{ 'wall-clay-1440.webp' | asset_url }} 1440w, {{ 'wall-clay.webp' | asset_url }} 2880w" sizes="(max-width: 900px) 230vw, 100vw" width="2880" height="1200" alt="" aria-hidden="true"><img class="wl-base" data-c="sage" data-srcset="{{ 'wall-sage-1440.webp' | asset_url }} 1440w, {{ 'wall-sage.webp' | asset_url }} 2880w" sizes="(max-width: 900px) 230vw, 100vw" width="2880" height="1200" alt="" aria-hidden="true"><img class="wl-base" data-c="forest" data-srcset="{{ 'wall-forest-1440.webp' | asset_url }} 1440w, {{ 'wall-forest.webp' | asset_url }} 2880w" sizes="(max-width: 900px) 230vw, 100vw" width="2880" height="1200" alt="" aria-hidden="true"><img class="wl-base" data-c="ink" data-srcset="{{ 'wall-ink-1440.webp' | asset_url }} 1440w, {{ 'wall-ink.webp' | asset_url }} 2880w" sizes="(max-width: 900px) 230vw, 100vw" width="2880" height="1200" alt="" aria-hidden="true"><img class="wl-base" data-c="charcoal" data-srcset="{{ 'wall-charcoal-1440.webp' | asset_url }} 1440w, {{ 'wall-charcoal.webp' | asset_url }} 2880w" sizes="(max-width: 900px) 230vw, 100vw" width="2880" height="1200" alt="" aria-hidden="true">
+        <img class="wl-refl wl-refl--l" alt="" aria-hidden="true" width="2880" height="1200">
+        <img class="wl-refl wl-refl--r" alt="" aria-hidden="true" width="2880" height="1200">
+        <svg class="wl-svg" viewBox="0 0 2880 1200" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="wl-sweepg" x1="0" x2="1" y1="0" y2="0.35"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <clipPath id="wl-clip-gold_l"><path d="M432,118 L410,126 L399,133 L341,179 L322,199 L311,217 L301,244 L293,298 L284,406 L288,447 L296,472 L309,494 L323,509 L347,526 L384,542 L460,565 L501,573 L537,572 L562,563 L589,543 L603,525 L611,508 L616,490 L618,445 L613,357 L606,279 L598,226 L592,205 L581,182 L571,168 L547,146 L522,132 L489,120 L466,116 Z"/></clipPath><clipPath id="wl-clip-gold_m"><path d="M880,160 L866,164 L844,177 L793,221 L781,241 L772,267 L766,313 L759,393 L761,425 L766,443 L777,464 L793,481 L813,494 L860,512 L910,526 L933,530 L960,529 L983,520 L1006,500 L1018,479 L1023,463 L1024,417 L1020,349 L1014,286 L1008,249 L996,214 L986,200 L965,182 L945,171 L924,163 L903,159 Z"/></clipPath><clipPath id="wl-clip-black_m"><path d="M1288,160 L1274,164 L1250,179 L1213,209 L1201,221 L1191,237 L1181,263 L1175,306 L1167,396 L1170,429 L1175,445 L1185,464 L1200,480 L1216,491 L1251,506 L1302,522 L1340,530 L1367,529 L1390,520 L1410,503 L1423,483 L1430,461 L1431,424 L1426,339 L1414,245 L1408,225 L1400,209 L1391,197 L1375,183 L1351,170 L1325,161 L1311,159 Z"/></clipPath><clipPath id="wl-clip-black_l"><path d="M1723,118 L1694,130 L1634,177 L1616,195 L1599,223 L1589,255 L1575,395 L1575,426 L1579,450 L1592,483 L1606,502 L1623,517 L1647,531 L1704,552 L1759,567 L1804,574 L1825,572 L1848,564 L1868,551 L1890,526 L1903,494 L1906,450 L1901,360 L1893,271 L1885,222 L1877,197 L1867,178 L1858,166 L1831,142 L1801,127 L1771,118 L1758,116 Z"/></clipPath><clipPath id="wl-clip-solenne"><path d="M2220,253 L2192,271 L2176,289 L2162,318 L2158,344 L2163,445 L2183,583 L2191,690 L2189,811 L2173,974 L2172,1067 L2177,1090 L2186,1104 L2198,1114 L2215,1121 L2227,1123 L2274,1123 L2313,1120 L2357,1113 L2412,1100 L2446,1096 L2496,1099 L2583,1122 L2619,1123 L2629,1121 L2641,1111 L2644,1104 L2645,1079 L2620,354 L2614,346 L2608,343 L2553,345 L2537,342 L2518,334 L2502,319 L2486,281 L2475,263 L2459,250 L2447,245 L2424,245 L2381,263 L2357,269 L2333,267 L2301,251 L2279,245 L2246,245 Z"/></clipPath>
+          </defs>
+          <g class="wl-m" data-k="gold_l">
+        <path class="wl-veil" fill-rule="evenodd" d="M0,0 H2880 V1200 H0 Z M432,118 L410,126 L399,133 L341,179 L322,199 L311,217 L301,244 L293,298 L284,406 L288,447 L296,472 L309,494 L323,509 L347,526 L384,542 L460,565 L501,573 L537,572 L562,563 L589,543 L603,525 L611,508 L616,490 L618,445 L613,357 L606,279 L598,226 L592,205 L581,182 L571,168 L547,146 L522,132 L489,120 L466,116 Z"/>
+        <g clip-path="url(#wl-clip-gold_l)"><rect class="wl-sweep" x="100" y="116" width="184" height="459" style="--dx:519px" fill="url(#wl-sweepg)"/></g>
+        <path class="wl-line" d="M432,118 L410,126 L399,133 L341,179 L322,199 L311,217 L301,244 L293,298 L284,406 L288,447 L296,472 L309,494 L323,509 L347,526 L384,542 L460,565 L501,573 L537,572 L562,563 L589,543 L603,525 L611,508 L616,490 L618,445 L613,357 L606,279 L598,226 L592,205 L581,182 L571,168 L547,146 L522,132 L489,120 L466,116 Z" pathLength="1"/>
+        <path class="wl-hit" d="M432,118 L410,126 L399,133 L341,179 L322,199 L311,217 L301,244 L293,298 L284,406 L288,447 L296,472 L309,494 L323,509 L347,526 L384,542 L460,565 L501,573 L537,572 L562,563 L589,543 L603,525 L611,508 L616,490 L618,445 L613,357 L606,279 L598,226 L592,205 L581,182 L571,168 L547,146 L522,132 L489,120 L466,116 Z" tabindex="0" role="button" aria-label="The Brook Mirror in champagne gold, 90 x 65 cm"/>
+      </g><g class="wl-m" data-k="gold_m">
+        <path class="wl-veil" fill-rule="evenodd" d="M0,0 H2880 V1200 H0 Z M880,160 L866,164 L844,177 L793,221 L781,241 L772,267 L766,313 L759,393 L761,425 L766,443 L777,464 L793,481 L813,494 L860,512 L910,526 L933,530 L960,529 L983,520 L1006,500 L1018,479 L1023,463 L1024,417 L1020,349 L1014,286 L1008,249 L996,214 L986,200 L965,182 L945,171 L924,163 L903,159 Z"/>
+        <g clip-path="url(#wl-clip-gold_m)"><rect class="wl-sweep" x="613" y="159" width="146" height="372" style="--dx:412px" fill="url(#wl-sweepg)"/></g>
+        <path class="wl-line" d="M880,160 L866,164 L844,177 L793,221 L781,241 L772,267 L766,313 L759,393 L761,425 L766,443 L777,464 L793,481 L813,494 L860,512 L910,526 L933,530 L960,529 L983,520 L1006,500 L1018,479 L1023,463 L1024,417 L1020,349 L1014,286 L1008,249 L996,214 L986,200 L965,182 L945,171 L924,163 L903,159 Z" pathLength="1"/>
+        <path class="wl-hit" d="M880,160 L866,164 L844,177 L793,221 L781,241 L772,267 L766,313 L759,393 L761,425 L766,443 L777,464 L793,481 L813,494 L860,512 L910,526 L933,530 L960,529 L983,520 L1006,500 L1018,479 L1023,463 L1024,417 L1020,349 L1014,286 L1008,249 L996,214 L986,200 L965,182 L945,171 L924,163 L903,159 Z" tabindex="0" role="button" aria-label="The Brook Mirror in champagne gold, 73 x 52 cm"/>
+      </g><g class="wl-m" data-k="black_m">
+        <path class="wl-veil" fill-rule="evenodd" d="M0,0 H2880 V1200 H0 Z M1288,160 L1274,164 L1250,179 L1213,209 L1201,221 L1191,237 L1181,263 L1175,306 L1167,396 L1170,429 L1175,445 L1185,464 L1200,480 L1216,491 L1251,506 L1302,522 L1340,530 L1367,529 L1390,520 L1410,503 L1423,483 L1430,461 L1431,424 L1426,339 L1414,245 L1408,225 L1400,209 L1391,197 L1375,183 L1351,170 L1325,161 L1311,159 Z"/>
+        <g clip-path="url(#wl-clip-black_m)"><rect class="wl-sweep" x="1022" y="159" width="145" height="372" style="--dx:410px" fill="url(#wl-sweepg)"/></g>
+        <path class="wl-line" d="M1288,160 L1274,164 L1250,179 L1213,209 L1201,221 L1191,237 L1181,263 L1175,306 L1167,396 L1170,429 L1175,445 L1185,464 L1200,480 L1216,491 L1251,506 L1302,522 L1340,530 L1367,529 L1390,520 L1410,503 L1423,483 L1430,461 L1431,424 L1426,339 L1414,245 L1408,225 L1400,209 L1391,197 L1375,183 L1351,170 L1325,161 L1311,159 Z" pathLength="1"/>
+        <path class="wl-hit" d="M1288,160 L1274,164 L1250,179 L1213,209 L1201,221 L1191,237 L1181,263 L1175,306 L1167,396 L1170,429 L1175,445 L1185,464 L1200,480 L1216,491 L1251,506 L1302,522 L1340,530 L1367,529 L1390,520 L1410,503 L1423,483 L1430,461 L1431,424 L1426,339 L1414,245 L1408,225 L1400,209 L1391,197 L1375,183 L1351,170 L1325,161 L1311,159 Z" tabindex="0" role="button" aria-label="The Brook Mirror in matte black, 73 x 52 cm"/>
+      </g><g class="wl-m" data-k="black_l">
+        <path class="wl-veil" fill-rule="evenodd" d="M0,0 H2880 V1200 H0 Z M1723,118 L1694,130 L1634,177 L1616,195 L1599,223 L1589,255 L1575,395 L1575,426 L1579,450 L1592,483 L1606,502 L1623,517 L1647,531 L1704,552 L1759,567 L1804,574 L1825,572 L1848,564 L1868,551 L1890,526 L1903,494 L1906,450 L1901,360 L1893,271 L1885,222 L1877,197 L1867,178 L1858,166 L1831,142 L1801,127 L1771,118 L1758,116 Z"/>
+        <g clip-path="url(#wl-clip-black_l)"><rect class="wl-sweep" x="1393" y="116" width="182" height="459" style="--dx:514px" fill="url(#wl-sweepg)"/></g>
+        <path class="wl-line" d="M1723,118 L1694,130 L1634,177 L1616,195 L1599,223 L1589,255 L1575,395 L1575,426 L1579,450 L1592,483 L1606,502 L1623,517 L1647,531 L1704,552 L1759,567 L1804,574 L1825,572 L1848,564 L1868,551 L1890,526 L1903,494 L1906,450 L1901,360 L1893,271 L1885,222 L1877,197 L1867,178 L1858,166 L1831,142 L1801,127 L1771,118 L1758,116 Z" pathLength="1"/>
+        <path class="wl-hit" d="M1723,118 L1694,130 L1634,177 L1616,195 L1599,223 L1589,255 L1575,395 L1575,426 L1579,450 L1592,483 L1606,502 L1623,517 L1647,531 L1704,552 L1759,567 L1804,574 L1825,572 L1848,564 L1868,551 L1890,526 L1903,494 L1906,450 L1901,360 L1893,271 L1885,222 L1877,197 L1867,178 L1858,166 L1831,142 L1801,127 L1771,118 L1758,116 Z" tabindex="0" role="button" aria-label="The Brook Mirror in matte black, 90 x 65 cm"/>
+      </g><g class="wl-m" data-k="solenne">
+        <path class="wl-veil" fill-rule="evenodd" d="M0,0 H2880 V1200 H0 Z M2220,253 L2192,271 L2176,289 L2162,318 L2158,344 L2163,445 L2183,583 L2191,690 L2189,811 L2173,974 L2172,1067 L2177,1090 L2186,1104 L2198,1114 L2215,1121 L2227,1123 L2274,1123 L2313,1120 L2357,1113 L2412,1100 L2446,1096 L2496,1099 L2583,1122 L2619,1123 L2629,1121 L2641,1111 L2644,1104 L2645,1079 L2620,354 L2614,346 L2608,343 L2553,345 L2537,342 L2518,334 L2502,319 L2486,281 L2475,263 L2459,250 L2447,245 L2424,245 L2381,263 L2357,269 L2333,267 L2301,251 L2279,245 L2246,245 Z"/>
+        <g clip-path="url(#wl-clip-solenne)"><rect class="wl-sweep" x="1890" y="244" width="268" height="880" style="--dx:756px" fill="url(#wl-sweepg)"/></g>
+        <path class="wl-line" d="M2220,253 L2192,271 L2176,289 L2162,318 L2158,344 L2163,445 L2183,583 L2191,690 L2189,811 L2173,974 L2172,1067 L2177,1090 L2186,1104 L2198,1114 L2215,1121 L2227,1123 L2274,1123 L2313,1120 L2357,1113 L2412,1100 L2446,1096 L2496,1099 L2583,1122 L2619,1123 L2629,1121 L2641,1111 L2644,1104 L2645,1079 L2620,354 L2614,346 L2608,343 L2553,345 L2537,342 L2518,334 L2502,319 L2486,281 L2475,263 L2459,250 L2447,245 L2424,245 L2381,263 L2357,269 L2333,267 L2301,251 L2279,245 L2246,245 Z" pathLength="1"/>
+        <path class="wl-hit" d="M2220,253 L2192,271 L2176,289 L2162,318 L2158,344 L2163,445 L2183,583 L2191,690 L2189,811 L2173,974 L2172,1067 L2177,1090 L2186,1104 L2198,1114 L2215,1121 L2227,1123 L2274,1123 L2313,1120 L2357,1113 L2412,1100 L2446,1096 L2496,1099 L2583,1122 L2619,1123 L2629,1121 L2641,1111 L2644,1104 L2645,1079 L2620,354 L2614,346 L2608,343 L2553,345 L2537,342 L2518,334 L2502,319 L2486,281 L2475,263 L2459,250 L2447,245 L2424,245 L2381,263 L2357,269 L2333,267 L2301,251 L2279,245 L2246,245 Z" tabindex="0" role="button" aria-label="The Solenne Mirror in champagne gold, 170 x 90 cm"/>
+      </g>
+          <g class="wl-size" data-k="gold_l">
+        <path d="M250,116 H266 M258,116 V575 M250,575 H266 M284,597 V613 M284,605 H619 M619,597 V613"/>
+        <text x="242" y="346" transform="rotate(-90 242 346)" text-anchor="middle" dy="0">90 cm</text>
+        <text x="452" y="639" text-anchor="middle">65 cm</text>
+      </g><g class="wl-size" data-k="gold_m">
+        <path d="M725,159 H741 M733,159 V531 M725,531 H741 M759,553 V569 M759,561 H1025 M1025,553 V569"/>
+        <text x="717" y="345" transform="rotate(-90 717 345)" text-anchor="middle" dy="0">73 cm</text>
+        <text x="892" y="595" text-anchor="middle">52 cm</text>
+      </g><g class="wl-size" data-k="black_m">
+        <path d="M1133,159 H1149 M1141,159 V531 M1133,531 H1149 M1167,553 V569 M1167,561 H1432 M1432,553 V569"/>
+        <text x="1125" y="345" transform="rotate(-90 1125 345)" text-anchor="middle" dy="0">73 cm</text>
+        <text x="1300" y="595" text-anchor="middle">52 cm</text>
+      </g><g class="wl-size" data-k="black_l">
+        <path d="M1925,116 H1941 M1933,116 V575 M1925,575 H1941 M1575,597 V613 M1575,605 H1907 M1907,597 V613"/>
+        <text x="1949" y="346" transform="rotate(-90 1949 346)" text-anchor="middle" dy="0.7em">90 cm</text>
+        <text x="1741" y="639" text-anchor="middle">65 cm</text>
+      </g><g class="wl-size" data-k="solenne">
+        <path d="M2664,244 H2680 M2672,244 V1124 M2664,1124 H2680 M2158,206 V222 M2158,214 H2646 M2646,206 V222"/>
+        <text x="2688" y="684" transform="rotate(-90 2688 684)" text-anchor="middle" dy="0.7em">170 cm</text>
+        <text x="2402" y="200" text-anchor="middle">90 cm</text>
+      </g>
+          <g class="wl-person">
+        <path d="M 2051.6,369.7 C 2052.4,383.6 2055,390.5 2060.2,394 C 2088.9,400.9 2124.4,404.4 2135.7,423.5 C 2144.3,452.1 2145.2,517.1 2144.3,577.8 L 2140,677.5 C 2139.1,695.7 2122.7,699.2 2120.9,681.8 L 2119.2,655.8 C 2118.3,707.8 2110.5,759.9 2107.1,811.9 L 2101,950.6 L 2089.7,1085 C 2089.7,1106.7 2101.9,1115.3 2100.1,1124 L 2051.6,1124 L 2049.8,1089.3 L 2044.6,950.6 L 2040.3,794.5 L 2032.5,733.9 L 2024.7,794.5 L 2020.4,950.6 L 2015.2,1089.3 L 2013.4,1124 L 1964.9,1124 C 1963.1,1115.3 1975.3,1106.7 1975.3,1085 L 1964,950.6 L 1957.9,811.9 C 1954.5,759.9 1946.7,707.8 1945.8,655.8 L 1944.1,681.8 C 1942.3,699.2 1925.9,695.7 1925,677.5 L 1920.7,577.8 C 1919.8,517.1 1920.7,452.1 1929.3,423.5 C 1940.6,404.4 1976.1,400.9 2004.8,394 C 2010,390.5 2012.6,383.6 2013.4,369.7 Z"/><ellipse cx="2032.5" cy="316" rx="39" ry="55.5"/>
+        <text x="2032.5" y="239" text-anchor="middle">170 cm</text>
+      </g>
+        </svg>
+        <button class="wl-pin" type="button" data-k="gold_l" style="left:15.68%;top:28.79%" aria-label="The Brook Mirror in champagne gold"><span></span></button><button class="wl-pin" type="button" data-k="gold_m" style="left:30.97%;top:28.75%" aria-label="The Brook Mirror in champagne gold"><span></span></button><button class="wl-pin" type="button" data-k="black_m" style="left:45.12%;top:28.75%" aria-label="The Brook Mirror in matte black"><span></span></button><button class="wl-pin" type="button" data-k="black_l" style="left:60.45%;top:28.79%" aria-label="The Brook Mirror in matte black"><span></span></button><button class="wl-pin" type="button" data-k="solenne" style="left:83.40%;top:57.00%" aria-label="The Solenne Mirror in champagne gold"><span></span></button>
+      </div>
+      {%- assign wp = all_products['brook-champagne-gold-wall-mirror'] -%}
+    {%- if wp != blank -%}
+    <div class="wl-card wl-card--right" data-k="gold_l" style="--ax:22.29%;--ay:9.67%" hidden>
+      <button class="wl-card__x" type="button" aria-label="Close">&times;</button>
+      <span class="wl-card__finish">Champagne gold</span>
+      <h3 class="wl-card__name"><a href="{{ wp.url }}">The Brook Mirror</a></h3>
+      <form action="/cart/add" method="post">
+        {%- assign sel = wp.variants | last -%}
+        {%- for v in wp.variants -%}{%- if v.title contains '90x65' -%}{%- assign sel = v -%}{%- endif -%}{%- endfor -%}
+        <div class="wl-card__sizes" role="radiogroup" aria-label="Size">
+          {%- for v in wp.variants -%}
+          <label class="wl-chip"><input type="radio" name="id" value="{{ v.id }}" data-price="{{ v.price | money_without_trailing_zeros }}" data-was="{%- if v.compare_at_price > v.price -%}{{ v.compare_at_price | money_without_trailing_zeros }}{%- endif -%}"{% if v.id == sel.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %}><span>{{ v.title | split: ' - ' | first | replace: 'x', ' x ' | replace: '  ', ' ' }}</span></label>
+          {%- endfor -%}
+        </div>
+        <p class="wl-card__price">{%- if sel.compare_at_price > sel.price -%}<s>{{ sel.compare_at_price | money_without_trailing_zeros }}</s> {%- endif -%}<span>{{ sel.price | money_without_trailing_zeros }}</span></p>
+        <button type="submit" name="add" class="wl-card__add">Add to bag</button>
+      </form>
+      <a class="wl-card__more" href="{{ wp.url }}">View details</a>
+    </div>
+    {%- endif -%}{%- assign wp = all_products['brook-champagne-gold-wall-mirror'] -%}
+    {%- if wp != blank -%}
+    <div class="wl-card wl-card--right" data-k="gold_m" style="--ax:36.39%;--ay:13.25%" hidden>
+      <button class="wl-card__x" type="button" aria-label="Close">&times;</button>
+      <span class="wl-card__finish">Champagne gold</span>
+      <h3 class="wl-card__name"><a href="{{ wp.url }}">The Brook Mirror</a></h3>
+      <form action="/cart/add" method="post">
+        {%- assign sel = wp.variants | last -%}
+        {%- for v in wp.variants -%}{%- if v.title contains '73x52' -%}{%- assign sel = v -%}{%- endif -%}{%- endfor -%}
+        <div class="wl-card__sizes" role="radiogroup" aria-label="Size">
+          {%- for v in wp.variants -%}
+          <label class="wl-chip"><input type="radio" name="id" value="{{ v.id }}" data-price="{{ v.price | money_without_trailing_zeros }}" data-was="{%- if v.compare_at_price > v.price -%}{{ v.compare_at_price | money_without_trailing_zeros }}{%- endif -%}"{% if v.id == sel.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %}><span>{{ v.title | split: ' - ' | first | replace: 'x', ' x ' | replace: '  ', ' ' }}</span></label>
+          {%- endfor -%}
+        </div>
+        <p class="wl-card__price">{%- if sel.compare_at_price > sel.price -%}<s>{{ sel.compare_at_price | money_without_trailing_zeros }}</s> {%- endif -%}<span>{{ sel.price | money_without_trailing_zeros }}</span></p>
+        <button type="submit" name="add" class="wl-card__add">Add to bag</button>
+      </form>
+      <a class="wl-card__more" href="{{ wp.url }}">View details</a>
+    </div>
+    {%- endif -%}{%- assign wp = all_products['brook-matte-black-wall-mirror'] -%}
+    {%- if wp != blank -%}
+    <div class="wl-card wl-card--right" data-k="black_m" style="--ax:50.52%;--ay:13.25%" hidden>
+      <button class="wl-card__x" type="button" aria-label="Close">&times;</button>
+      <span class="wl-card__finish">Matte black</span>
+      <h3 class="wl-card__name"><a href="{{ wp.url }}">The Brook Mirror</a></h3>
+      <form action="/cart/add" method="post">
+        {%- assign sel = wp.variants | last -%}
+        {%- for v in wp.variants -%}{%- if v.title contains '73x52' -%}{%- assign sel = v -%}{%- endif -%}{%- endfor -%}
+        <div class="wl-card__sizes" role="radiogroup" aria-label="Size">
+          {%- for v in wp.variants -%}
+          <label class="wl-chip"><input type="radio" name="id" value="{{ v.id }}" data-price="{{ v.price | money_without_trailing_zeros }}" data-was="{%- if v.compare_at_price > v.price -%}{{ v.compare_at_price | money_without_trailing_zeros }}{%- endif -%}"{% if v.id == sel.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %}><span>{{ v.title | split: ' - ' | first | replace: 'x', ' x ' | replace: '  ', ' ' }}</span></label>
+          {%- endfor -%}
+        </div>
+        <p class="wl-card__price">{%- if sel.compare_at_price > sel.price -%}<s>{{ sel.compare_at_price | money_without_trailing_zeros }}</s> {%- endif -%}<span>{{ sel.price | money_without_trailing_zeros }}</span></p>
+        <button type="submit" name="add" class="wl-card__add">Add to bag</button>
+      </form>
+      <a class="wl-card__more" href="{{ wp.url }}">View details</a>
+    </div>
+    {%- endif -%}{%- assign wp = all_products['brook-matte-black-wall-mirror'] -%}
+    {%- if wp != blank -%}
+    <div class="wl-card wl-card--left" data-k="black_l" style="--ax:53.89%;--ay:9.67%" hidden>
+      <button class="wl-card__x" type="button" aria-label="Close">&times;</button>
+      <span class="wl-card__finish">Matte black</span>
+      <h3 class="wl-card__name"><a href="{{ wp.url }}">The Brook Mirror</a></h3>
+      <form action="/cart/add" method="post">
+        {%- assign sel = wp.variants | last -%}
+        {%- for v in wp.variants -%}{%- if v.title contains '90x65' -%}{%- assign sel = v -%}{%- endif -%}{%- endfor -%}
+        <div class="wl-card__sizes" role="radiogroup" aria-label="Size">
+          {%- for v in wp.variants -%}
+          <label class="wl-chip"><input type="radio" name="id" value="{{ v.id }}" data-price="{{ v.price | money_without_trailing_zeros }}" data-was="{%- if v.compare_at_price > v.price -%}{{ v.compare_at_price | money_without_trailing_zeros }}{%- endif -%}"{% if v.id == sel.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %}><span>{{ v.title | split: ' - ' | first | replace: 'x', ' x ' | replace: '  ', ' ' }}</span></label>
+          {%- endfor -%}
+        </div>
+        <p class="wl-card__price">{%- if sel.compare_at_price > sel.price -%}<s>{{ sel.compare_at_price | money_without_trailing_zeros }}</s> {%- endif -%}<span>{{ sel.price | money_without_trailing_zeros }}</span></p>
+        <button type="submit" name="add" class="wl-card__add">Add to bag</button>
+      </form>
+      <a class="wl-card__more" href="{{ wp.url }}">View details</a>
+    </div>
+    {%- endif -%}{%- assign wp = all_products['solenne-champagne-gold-full-length-mirror'] -%}
+    {%- if wp != blank -%}
+    <div class="wl-card wl-card--left" data-k="solenne" style="--ax:74.13%;--ay:20.33%" hidden>
+      <button class="wl-card__x" type="button" aria-label="Close">&times;</button>
+      <span class="wl-card__finish">Champagne gold</span>
+      <h3 class="wl-card__name"><a href="{{ wp.url }}">The Solenne Mirror</a></h3>
+      <form action="/cart/add" method="post">
+        {%- assign sel = wp.variants | last -%}
+        {%- for v in wp.variants -%}{%- if v.title contains '170' -%}{%- assign sel = v -%}{%- endif -%}{%- endfor -%}
+        <div class="wl-card__sizes" role="radiogroup" aria-label="Size">
+          {%- for v in wp.variants -%}
+          <label class="wl-chip"><input type="radio" name="id" value="{{ v.id }}" data-price="{{ v.price | money_without_trailing_zeros }}" data-was="{%- if v.compare_at_price > v.price -%}{{ v.compare_at_price | money_without_trailing_zeros }}{%- endif -%}"{% if v.id == sel.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %}><span>{{ v.title | split: ' - ' | first | replace: 'x', ' x ' | replace: '  ', ' ' }}</span></label>
+          {%- endfor -%}
+        </div>
+        <p class="wl-card__price">{%- if sel.compare_at_price > sel.price -%}<s>{{ sel.compare_at_price | money_without_trailing_zeros }}</s> {%- endif -%}<span>{{ sel.price | money_without_trailing_zeros }}</span></p>
+        <button type="submit" name="add" class="wl-card__add">Add to bag</button>
+      </form>
+      <a class="wl-card__more" href="{{ wp.url }}">View details</a>
+    </div>
+    {%- endif -%}
+    </div>
+  </div>
+  <div class="wl-controls">
+    <div class="wl-swatches" role="group" aria-label="Wall colour"><span class="wl-controls__label">Wall colour <em class="wl-cname">Plaster</em></span><span class="wl-dots"><button type="button" class="wl-swatch is-active" data-c="plaster" data-name="Plaster" aria-pressed="true" aria-label="Plaster wall" title="Plaster"><i style="background:#cbbdaf"></i></button><button type="button" class="wl-swatch" data-c="chalk" data-name="Chalk" aria-pressed="false" aria-label="Chalk wall" title="Chalk"><i style="background:#e4e1dc"></i></button><button type="button" class="wl-swatch" data-c="blush" data-name="Blush" aria-pressed="false" aria-label="Blush wall" title="Blush"><i style="background:#dcc0b5"></i></button><button type="button" class="wl-swatch" data-c="mushroom" data-name="Mushroom" aria-pressed="false" aria-label="Mushroom wall" title="Mushroom"><i style="background:#a99a8b"></i></button><button type="button" class="wl-swatch" data-c="clay" data-name="Clay" aria-pressed="false" aria-label="Clay wall" title="Clay"><i style="background:#c08467"></i></button><button type="button" class="wl-swatch" data-c="sage" data-name="Sage" aria-pressed="false" aria-label="Sage wall" title="Sage"><i style="background:#a8bc9f"></i></button><button type="button" class="wl-swatch" data-c="forest" data-name="Forest" aria-pressed="false" aria-label="Forest wall" title="Forest"><i style="background:#4d6a50"></i></button><button type="button" class="wl-swatch" data-c="ink" data-name="Ink" aria-pressed="false" aria-label="Ink wall" title="Ink"><i style="background:#35425d"></i></button><button type="button" class="wl-swatch" data-c="charcoal" data-name="Charcoal" aria-pressed="false" aria-label="Charcoal wall" title="Charcoal"><i style="background:#3d3833"></i></button></span></div>
+    <button type="button" class="wl-toggle" aria-pressed="false"><svg width="14" height="22" viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="7" cy="3" r="2.2"/><path d="M3 21V12M11 21V12M2.5 13V8.5C2.5 7 4 6.3 7 6.3S11.5 7 11.5 8.5V13"/></svg><span>Show a 170 cm person</span></button>
+  </div>
+</section>
+<style>
+.the-wall{padding:5.5rem 0 4rem;background:var(--color-bg);--wl-ink:rgba(20,20,20,.78);--wl-veil:#F6F3EE;--wl-veil-o:.4}
+.the-wall[data-wall="forest"],.the-wall[data-wall="ink"],.the-wall[data-wall="charcoal"]{--wl-ink:rgba(255,255,255,.9);--wl-veil:#0f1813;--wl-veil-o:.42}
+.wl-head{text-align:center;margin:0 auto 2.4rem;padding:0 1.5rem}
+.wl-title{font-family:var(--font-display);font-weight:400;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.1;margin:0 0 .8rem;color:var(--color-dark)}
+.wl-hint{font-size:.95rem;color:var(--color-mid);margin:0}
+.wl-hint-m{display:none}
+.wl-scroll{position:relative}
+.wl-stage{position:relative;width:100%;max-width:1920px;margin:0 auto;aspect-ratio:2.4/1;overflow:hidden}
+.wl-inner{position:absolute;inset:-12px;transition:transform .9s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.wl-inner img,.wl-svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.wl-base{opacity:0;transition:opacity .8s ease}
+.wl-base.is-active{opacity:1}
+.wl-refl{opacity:0;pointer-events:none;transition:opacity .45s ease-out}
+.wl-veil{fill:var(--wl-veil);opacity:0;transition:opacity .6s ease;pointer-events:none}
+.wl-m.is-on .wl-veil{opacity:var(--wl-veil-o)}
+.wl-sweep{transform:translateX(0);pointer-events:none}
+.wl-m.is-on .wl-sweep{transform:translateX(var(--dx));transition:transform 1.5s cubic-bezier(.3,.6,.2,1)}
+.wl-line{fill:none;stroke:#fff;stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;pointer-events:none;vector-effect:non-scaling-stroke}
+.the-wall.is-seen .wl-line{animation:wlDraw 2.2s cubic-bezier(.6,0,.2,1) forwards}
+.the-wall.is-seen .wl-m[data-k="gold_m"] .wl-line{animation-delay:.2s}
+.the-wall.is-seen .wl-m[data-k="black_m"] .wl-line{animation-delay:.4s}
+.the-wall.is-seen .wl-m[data-k="black_l"] .wl-line{animation-delay:.6s}
+.the-wall.is-seen .wl-m[data-k="solenne"] .wl-line{animation-delay:.8s}
+@keyframes wlDraw{0%{stroke-dashoffset:1;opacity:.9}70%{stroke-dashoffset:0;opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
+.wl-m.is-on .wl-line{animation:none;stroke-dashoffset:0;opacity:.75}
+.wl-hit{fill:transparent;cursor:pointer;outline:none}
+.wl-size{opacity:0;transition:opacity .45s ease .15s;pointer-events:none}
+.wl-size path{fill:none;stroke:var(--wl-ink);stroke-width:1.3;vector-effect:non-scaling-stroke}
+.wl-size text,.wl-person text{fill:var(--wl-ink);font-family:var(--font-sans);font-size:24px;letter-spacing:.08em}
+.wl-size.is-on{opacity:1}
+.wl-person{opacity:0;transition:opacity .5s ease;pointer-events:none}
+.wl-person path,.wl-person ellipse{fill:var(--wl-ink);fill-opacity:.08;stroke:var(--wl-ink);stroke-width:1.3;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.the-wall.show-person .wl-person{opacity:1}
+.wl-pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:0;padding:0;background:none;cursor:pointer;z-index:2;transition:opacity .3s}
+.wl-pin span{position:absolute;inset:9px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.wl-pin span::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(255,255,255,.85);animation:wlPulse 2.4s ease-out infinite}
+@keyframes wlPulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.the-wall.is-focus .wl-pin{opacity:0;pointer-events:none}
+.wl-card{position:absolute;top:var(--ay);z-index:3;width:256px;background:rgba(246,243,238,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:1.35rem 1.35rem 1.15rem;box-shadow:0 18px 50px rgba(20,20,20,.14);opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+.wl-card--right{left:var(--ax)}
+.wl-card--left{right:calc(100% - var(--ax))}
+.wl-card.is-open{opacity:1;transform:none}
+.wl-card__x{position:absolute;top:.4rem;right:.6rem;border:0;background:none;font-size:1.4rem;line-height:1;color:var(--color-mid);cursor:pointer}
+.wl-card__finish{display:block;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--color-gold-dark);margin-bottom:.35rem}
+.wl-card__name{font-family:var(--font-display);font-weight:400;font-size:1.4rem;margin:0 0 .85rem;color:var(--color-dark)}
+.wl-card__name a{color:inherit;text-decoration:none}
+.wl-card__sizes{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem}
+.wl-chip input{position:absolute;opacity:0;pointer-events:none}
+.wl-chip span{display:inline-block;padding:.42rem .7rem;border:1px solid var(--color-border);font-size:.78rem;color:var(--color-dark);cursor:pointer;transition:border-color .2s,background .2s}
+.wl-chip input:checked+span{border-color:var(--color-dark);background:var(--color-white)}
+.wl-chip input:disabled+span{opacity:.4;text-decoration:line-through;cursor:default}
+.wl-card__price{margin:0 0 .9rem;font-size:1.05rem;color:var(--color-dark)}
+.wl-card__price s{color:var(--color-mid);font-size:.9rem;margin-right:.35rem}
+.wl-card__add{-webkit-appearance:none;appearance:none;border-radius:0;width:100%;padding:.85rem 1rem;border:0;background:var(--color-dark);color:#fff;font-family:var(--font-sans);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.wl-card__add:disabled{opacity:.6}
+.wl-card__more{display:inline-block;margin-top:.75rem;font-size:.8rem;color:var(--color-dark);text-decoration:underline;text-underline-offset:3px}
+.wl-controls{display:flex;justify-content:center;align-items:center;gap:2.2rem;flex-wrap:wrap;margin:1.6rem auto 0;padding:0 1.5rem}
+.wl-swatches{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:center}
+.wl-controls__label{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--color-gold-dark);min-width:11.5em;text-align:right}
+.wl-cname{font-style:normal;letter-spacing:.12em;color:var(--color-dark);margin-left:.5em}
+.wl-dots{display:flex;gap:.55rem;align-items:center}
+.wl-swatch{border:0;background:none;padding:3px;cursor:pointer;line-height:0}
+.wl-swatch i{display:block;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);outline:1px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .2s}
+.wl-swatch:hover i{transform:scale(1.08)}
+.wl-swatch.is-active i{outline-color:var(--color-dark)}
+.wl-toggle{display:inline-flex;align-items:center;gap:.55rem;border:1px solid var(--color-border);background:none;padding:.55rem 1rem;font-family:var(--font-sans);font-size:.82rem;color:var(--color-dark);cursor:pointer;transition:background .2s,border-color .2s}
+.wl-toggle[aria-pressed="true"]{background:var(--color-dark);border-color:var(--color-dark);color:#fff}
+@media (max-width:900px){
+  .the-wall{padding:4rem 0 3rem}
+  .wl-hint-d{display:none}.wl-hint-m{display:inline}
+  .wl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .wl-scroll::-webkit-scrollbar{display:none}
+  .wl-stage{width:calc(92vw * 2.4);max-width:none;aspect-ratio:auto;height:92vw;overflow:visible;position:static}
+  .wl-inner{position:relative;inset:auto;width:calc(92vw * 2.4);height:92vw;transform:none!important}
+  .wl-card,.wl-card--left,.wl-card--right{position:absolute;left:var(--mx,10px);right:auto;top:var(--my,10px);bottom:auto;width:226px;max-width:calc(100vw - 30px);box-sizing:border-box;z-index:5;transform:scale(.96);transform-origin:var(--mo,left) center;
+    padding:.75rem .8rem .8rem;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.5rem;align-items:center;
+    grid-template-areas:"finish finish" "name name" "sizes sizes" "price add";box-shadow:0 10px 30px rgba(20,20,20,.16)}
+  .wl-card.is-open{transform:none}
+  .wl-card[hidden]{display:none}
+  .wl-card form{display:contents}
+  .wl-card__x{top:.3rem;right:.4rem;font-size:1.25rem;padding:.2rem .3rem}
+  .wl-card__finish{grid-area:finish;font-size:.56rem;margin:0 0 .1rem;padding-right:1.6rem}
+  .wl-card__name{grid-area:name;font-size:1.02rem;margin:0 0 .5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wl-card__more{display:none}
+  .wl-card__name a::after{content:"\203A";display:inline-block;margin-left:.4rem;font-size:1.15em;line-height:1;color:var(--color-gold-dark);transform:translateY(.04em)}
+  .wl-card__sizes{grid-area:sizes;margin:0 0 .55rem;gap:.3rem;flex-wrap:nowrap}
+  .wl-chip span{padding:.3rem .45rem;font-size:.68rem;white-space:nowrap}
+  .wl-card__price{grid-area:price;margin:0;font-size:.92rem;white-space:nowrap;min-width:0}
+  .wl-card__price s{font-size:.74rem;margin-right:.15rem}
+  .wl-card__add{grid-area:add;width:auto;padding:.58rem .7rem;font-size:.6rem;letter-spacing:.1em;white-space:nowrap}
+  .wl-size text,.wl-person text{font-size:30px}
+  .wl-controls{gap:1.1rem}
+  .wl-swatches{flex-direction:column;gap:.7rem}
+  .wl-controls__label{min-width:0;text-align:center}
+  .wl-dots{gap:.35rem}
+  .wl-swatch i{width:24px;height:24px}
+}
+@media (prefers-reduced-motion:reduce){.wl-inner,.wl-sweep,.wl-line,.wl-base,.wl-pin span::after{transition:none!important;animation:none!important}}
+
+</style>
+<script>
+(function(){
+  var sec=document.getElementById('the-wall'); if(!sec) return;
+  var REFL={"plaster":["{{ 'wall-plaster-l.webp' | asset_url }}","{{ 'wall-plaster-r.webp' | asset_url }}"],"chalk":["{{ 'wall-chalk-l.webp' | asset_url }}","{{ 'wall-chalk-r.webp' | asset_url }}"],"blush":["{{ 'wall-blush-l.webp' | asset_url }}","{{ 'wall-blush-r.webp' | asset_url }}"],"mushroom":["{{ 'wall-mushroom-l.webp' | asset_url }}","{{ 'wall-mushroom-r.webp' | asset_url }}"],"clay":["{{ 'wall-clay-l.webp' | asset_url }}","{{ 'wall-clay-r.webp' | asset_url }}"],"sage":["{{ 'wall-sage-l.webp' | asset_url }}","{{ 'wall-sage-r.webp' | asset_url }}"],"forest":["{{ 'wall-forest-l.webp' | asset_url }}","{{ 'wall-forest-r.webp' | asset_url }}"],"ink":["{{ 'wall-ink-l.webp' | asset_url }}","{{ 'wall-ink-r.webp' | asset_url }}"],"charcoal":["{{ 'wall-charcoal-l.webp' | asset_url }}","{{ 'wall-charcoal-r.webp' | asset_url }}"]};
+  var inner=sec.querySelector('.wl-inner'), scroller=sec.querySelector('.wl-scroll'), stage=sec.querySelector('.wl-stage');
+  var rl=sec.querySelector('.wl-refl--l'), rr=sec.querySelector('.wl-refl--r');
+  var mobile=function(){return window.matchMedia('(max-width:900px)').matches};
+  var hoverable=window.matchMedia('(hover:hover)').matches;
+  var cur=null, hideT=null, colour='plaster';
+  function q(s){return sec.querySelector(s)}
+  function open(k){
+    clearTimeout(hideT); if(cur===k) return; close(true); cur=k;
+    sec.classList.add('is-focus');
+    q('.wl-m[data-k="'+k+'"]').classList.add('is-on'); q('.wl-size[data-k="'+k+'"]').classList.add('is-on');
+    var c=q('.wl-card[data-k="'+k+'"]'); if(c){c.hidden=false; if(mobile()) placeMobile(c,k); requestAnimationFrame(function(){c.classList.add('is-open')})}
+  }
+  function close(now){
+    if(!cur) return; var k=cur; cur=null; sec.classList.remove('is-focus');
+    q('.wl-m[data-k="'+k+'"]').classList.remove('is-on'); q('.wl-size[data-k="'+k+'"]').classList.remove('is-on');
+    var c=q('.wl-card[data-k="'+k+'"]'); if(c){c.classList.remove('is-open'); if(now) c.hidden=true; else setTimeout(function(){if(!c.classList.contains('is-open')) c.hidden=true},350)}
+  }
+
+  // mobile: open the card right beside the tapped mirror, inside the scrolling wall, then scroll so both are on screen
+  function placeMobile(c,k){
+    var hit=q('.wl-m[data-k="'+k+'"] .wl-hit').getBoundingClientRect(), sr=scroller.getBoundingClientRect();
+    var mx=hit.left-sr.left+scroller.scrollLeft, mw=hit.width, cw=c.offsetWidth||228, ch=c.offsetHeight||140, gap=10;
+    var total=scroller.scrollWidth, H=scroller.clientHeight;
+    var right=mx+mw+gap+cw<=total-6, prefLeft=c.classList.contains('wl-card--left');
+    var useLeft=(prefLeft&&mx-gap-cw>=6)||!right;
+    var x=useLeft?mx-gap-cw:mx+mw+gap, padM=24, padC=8, vw=scroller.clientWidth;
+    if(mw+gap+cw+padM+padC>vw){x=useLeft?mx+mw+padM+padC-vw:mx-padM+vw-padC-cw}
+    var y=hit.top-sr.top+hit.height/2-ch/2; y=Math.max(8,Math.min(H-ch-8,y));
+    c.style.setProperty('--mx',Math.round(x)+'px'); c.style.setProperty('--my',Math.round(y)+'px'); c.style.setProperty('--mo',useLeft?'right':'left');
+    var lo=useLeft?Math.min(x-padC,mx):mx-padM, hi=useLeft?mx+mw+padM:Math.max(x+cw+padC,mx+mw), target=scroller.scrollLeft;
+    if(lo<target) target=lo; else if(hi>target+vw) target=hi-vw;
+    if(target!==scroller.scrollLeft) scroller.scrollTo({left:target,behavior:'smooth'});
+    var st=scroller.getBoundingClientRect(); if(st.top<0||st.bottom>window.innerHeight) scroller.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
+  sec.querySelectorAll('.wl-hit,.wl-pin').forEach(function(el){
+    var k=el.closest('.wl-m')?el.closest('.wl-m').dataset.k:el.dataset.k;
+    el.addEventListener('click',function(e){e.stopPropagation(); open(k)});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault(); open(k)}});
+    if(hoverable){
+      el.addEventListener('mouseenter',function(){if(!mobile()) open(k)});
+      el.addEventListener('mouseleave',function(){if(!mobile()) hideT=setTimeout(function(){close()},450)});
+    }
+  });
+  sec.querySelectorAll('.wl-card').forEach(function(c){
+    c.addEventListener('mouseenter',function(){clearTimeout(hideT)});
+    c.addEventListener('mouseleave',function(){if(!mobile()) hideT=setTimeout(function(){close()},450)});
+    c.querySelector('.wl-card__x').addEventListener('click',function(e){e.stopPropagation(); close()});
+    c.addEventListener('click',function(e){e.stopPropagation()});
+    c.querySelector('form').addEventListener('submit',function(){setTimeout(function(){close()},600)});
+    c.querySelectorAll('.wl-chip input').forEach(function(r){
+      r.addEventListener('change',function(){
+        c.querySelector('.wl-card__price').innerHTML=(r.dataset.was?'<s>'+r.dataset.was+'</s> ':'')+'<span>'+r.dataset.price+'</span>';
+      });
+    });
+  });
+  document.addEventListener('click',function(e){if(!sec.contains(e.target)||!e.target.closest('.wl-controls')) close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape') close()});
+
+  // living reflections: two extra renders where the room behind the viewer has moved; blend by pointer / scroll
+  var reflReady=false;
+  function loadRefl(c){
+    var n=0; [rl,rr].forEach(function(im,i){var tmp=new Image(); tmp.onload=function(){im.src=tmp.src; if(++n===2) reflReady=true}; tmp.src=REFL[c][i]});
+  }
+  function setRefl(x){ // x: -0.5 .. 0.5
+    if(!reflReady) return;
+    var a=Math.min(1,Math.max(0,-x*2.4)), b=Math.min(1,Math.max(0,x*2.4));
+    rl.style.opacity=a.toFixed(3); rr.style.opacity=b.toFixed(3);
+  }
+  if(hoverable){
+    stage.addEventListener('mousemove',function(e){
+      if(mobile()) return; var r=this.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      inner.style.transform='translate('+(-x*14).toFixed(1)+'px,'+(-y*8).toFixed(1)+'px)';
+      setRefl(x);
+    });
+    stage.addEventListener('mouseleave',function(){inner.style.transform=''; setRefl(0)});
+  }
+  scroller.addEventListener('scroll',function(){
+    if(!mobile()) return; var m=scroller.scrollWidth-scroller.clientWidth; if(m>0) setRefl(scroller.scrollLeft/m-.5);
+  },{passive:true});
+
+  // wall colours
+  function setColour(c){
+    if(c===colour) return; colour=c; sec.dataset.wall=c;
+    sec.querySelectorAll('.wl-swatch').forEach(function(b){var on=b.dataset.c===c; b.classList.toggle('is-active',on); b.setAttribute('aria-pressed',on); if(on) q('.wl-cname').textContent=b.dataset.name});
+    var img=q('.wl-base[data-c="'+c+'"]');
+    function show(){sec.querySelectorAll('.wl-base').forEach(function(i){i.classList.toggle('is-active',i===img)}); reflReady=false; rl.style.opacity=rr.style.opacity=0; loadRefl(c)}
+    if(!img.getAttribute('srcset')){img.onload=show; img.srcset=img.dataset.srcset; img.src=img.dataset.srcset.split(' ')[0];}
+    else show();
+  }
+  sec.querySelectorAll('.wl-swatch').forEach(function(b){
+    b.addEventListener('click',function(){setColour(b.dataset.c)});
+    b.addEventListener('mouseenter',function(){var i=q('.wl-base[data-c="'+b.dataset.c+'"]'); if(!i.getAttribute('srcset')){i.srcset=i.dataset.srcset; i.src=i.dataset.srcset.split(' ')[0]}},{once:true});
+  });
+  var tg=q('.wl-toggle');
+  tg.addEventListener('click',function(){var on=!sec.classList.contains('show-person'); sec.classList.toggle('show-person',on); tg.setAttribute('aria-pressed',on)});
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){sec.classList.add('is-seen'); loadRefl(colour); io.disconnect()}})},{threshold:.3});
+  io.observe(stage);
+})();
+
+</script>
