@@ -1688,6 +1688,7 @@
    header, a thumbnail strip shows the other rooms at a glance, the buy
    box is denser, and Apple Pay / Shop Pay sit under Add to Cart. */
 .pdp-express { display: none; }
+.gallery-track { display: none; }
 @media (max-width: 900px) {
     .breadcrumb-bar { padding: calc(var(--header-h) + 34px) 0 0; border-bottom: 0; }
     .breadcrumb { display: none; }
@@ -1707,6 +1708,33 @@
     .gallery-main { aspect-ratio: 4 / 5; }
     .thumbs-more { display: none !important; }
     .gallery-dots { display: none !important; }
+
+    /* Native swipe: the photo follows the finger and snaps to the next one. */
+    .gallery-main #gallery-main-img { display: none; }
+    .gallery-track {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .gallery-track::-webkit-scrollbar { display: none; }
+    .gallery-track img {
+        flex: 0 0 100%;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+    .gallery-arrow { display: none !important; }
+    .gallery-3d { aspect-ratio: 4 / 5; }
 
     .product-info-sticky { padding-top: 1.15rem; gap: 0.9rem; }
     .pinfo-collection { font-size: 0.64rem; margin-bottom: 0.3rem; }

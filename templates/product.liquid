@@ -137,6 +137,19 @@
                  alt="{{ product.featured_image.alt | default: product.title }}"
                  width="800" height="1067"
                  id="gallery-main-img">
+            {%- comment -%}
+              Phones: a native swipe track (scroll-snap), so the photograph follows
+              the finger and settles on the next one, instead of fading on a tap.
+              Hidden on desktop; the first slide is the same file as the main image.
+            {%- endcomment -%}
+            <div class="gallery-track" id="gallery-track">
+              {%- for image in product.images -%}
+              <img src="{{ image | img_url: '1000x' }}"
+                   srcset="{{ image | img_url: '480x' }} 480w, {{ image | img_url: '800x' }} 800w, {{ image | img_url: '1000x' }} 1000w"
+                   sizes="100vw" alt="{{ image.alt | default: product.title }}" width="800" height="1000"
+                   {% unless forloop.first %}loading="lazy"{% endunless %} draggable="false">
+              {%- endfor -%}
+            </div>
           </div>
           {% if product.handle == 'brook-matte-black-wall-mirror' or product.handle == 'brook-champagne-gold-wall-mirror' or product.handle == 'solenne-champagne-gold-full-length-mirror' %}
           {% assign v3d = 'brook' %}
@@ -1136,12 +1149,43 @@
   if (prevBtn) prevBtn.addEventListener('click', function(){ goTo(currentIndex - 1, -1); });
   if (nextBtn) nextBtn.addEventListener('click', function(){ goTo(currentIndex + 1,  1); });
 
-  // Touch swipe
+  // Phones: native swipe track. Keep the thumbnails and the track in step both ways.
+  var track = document.getElementById('gallery-track');
+  if (track) {
+    var trackRaf = null;
+    track.addEventListener('scroll', function(){
+      if (trackRaf) return;
+      trackRaf = requestAnimationFrame(function(){
+        trackRaf = null;
+        var w = track.clientWidth || 1;
+        var i = Math.max(0, Math.min(thumbBtns.length - 1, Math.round(track.scrollLeft / w)));
+        if (i === currentIndex) return;
+        currentIndex = i;
+        mainImg.src = images[i]; mainImg.removeAttribute('srcset');
+        thumbBtns.forEach(function(btn, k){ btn.classList.toggle('active', k === i); });
+        dots.forEach(function(dot, k){ dot.classList.toggle('active', k === i); });
+        var railEl = document.getElementById('gallery-thumbs'), active = thumbBtns[i];
+        if (railEl && active && railEl.scrollWidth > railEl.clientWidth + 4) {
+          var l = active.offsetLeft - railEl.offsetLeft, r = l + active.offsetWidth;
+          if (l < railEl.scrollLeft) railEl.scrollTo({ left: l, behavior: 'smooth' });
+          else if (r > railEl.scrollLeft + railEl.clientWidth) railEl.scrollTo({ left: r - railEl.clientWidth, behavior: 'smooth' });
+        }
+      });
+    }, { passive: true });
+    thumbBtns.forEach(function(btn, i){
+      btn.addEventListener('click', function(){
+        if (track.offsetParent) track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+      });
+    });
+  }
+
+  // Touch swipe (desktop touchscreens; phones use the track above)
   var touchStartX = 0;
   var mainWrap = document.querySelector('.gallery-main-wrap');
   if (mainWrap) {
     mainWrap.addEventListener('touchstart', function(e){ touchStartX = e.changedTouches[0].clientX; }, { passive: true });
     mainWrap.addEventListener('touchend', function(e){
+      if (track && track.offsetParent) return; // phones swipe the native track instead
       var diff = touchStartX - e.changedTouches[0].clientX;
       if (Math.abs(diff) > 50) goTo(diff > 0 ? currentIndex + 1 : currentIndex - 1, diff > 0 ? 1 : -1);
     }, { passive: true });
