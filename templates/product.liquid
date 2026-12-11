@@ -1147,6 +1147,23 @@
   if (prevBtn) prevBtn.addEventListener('click', function(){ goTo(currentIndex - 1, -1); });
   if (nextBtn) nextBtn.addEventListener('click', function(){ goTo(currentIndex + 1,  1); });
 
+  // Phones: close the gap between the fixed header and the photograph exactly,
+  // whatever height the header has on this device.
+  (function(){
+    var bar = document.querySelector('.breadcrumb-bar'), hdr = document.querySelector('.site-header'), gm = document.querySelector('.gallery-main');
+    if (!bar || !hdr || !gm) return;
+    function fit(){
+      if (window.innerWidth > 900) { bar.style.paddingTop = ''; return; }
+      if (window.scrollY > 4) return;
+      var cur = parseFloat(getComputedStyle(bar).paddingTop) || 0;
+      var gap = gm.getBoundingClientRect().top - hdr.getBoundingClientRect().bottom;
+      if (Math.abs(gap) > 0.5) bar.style.paddingTop = Math.max(0, cur - gap) + 'px';
+    }
+    fit();
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', fit);
+  })();
+
   // Phones: swipe gallery. Our own drag, so we can lock the gesture to one axis
   // (a sideways swipe never scrolls the page), loop from the last photo back to
   // the first, and hand over with the soft fade of Shopify's Horizon gallery.
