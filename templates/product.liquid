@@ -1167,11 +1167,37 @@
   // Phones: swipe gallery, built the way Shopify's Horizon gallery is. The swipe
   // itself is the phone's own scrolling (native momentum, snaps to each photo);
   // a photo fades in once 70% of it is on screen and fades out below that.
-  // Swiping on past the last photo goes back to the first, and the other way round.
+  // Endless: a copy of the last photo sits before the first and a copy of the
+  // first after the last. You swipe onto the copy like any other photo, and once
+  // the scroll has fully settled we swap to the real one, which looks identical.
   var track = document.getElementById('gallery-track');
   if (track) {
+    var real = Array.prototype.slice.call(track.children);
+    var n = real.length;
+    if (n > 1) {
+      var headClone = real[n - 1].cloneNode(true), tailClone = real[0].cloneNode(true);
+      [headClone, tailClone].forEach(function(c){ c.classList.remove('is-visible'); c.setAttribute('aria-hidden', 'true'); c.alt = ''; });
+      track.insertBefore(headClone, real[0]);
+      track.appendChild(tailClone);
+    }
     var slides = Array.prototype.slice.call(track.children);
-    var n = slides.length;
+    var off = n > 1 ? 1 : 0;
+    var W = function(){ return track.clientWidth || 1; };
+    var place = function(pos){
+      // Instant, invisible move: no smooth scroll, no fade.
+      track.classList.add('no-fade');
+      track.style.scrollBehavior = 'auto';
+      slides.forEach(function(el, k){ el.classList.toggle('is-visible', k === pos); });
+      track.scrollLeft = pos * W();
+      void track.offsetWidth;
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        track.style.scrollBehavior = '';
+        track.classList.remove('no-fade');
+      }); });
+    };
+    if (track.offsetParent) place(off);
+    window.addEventListener('resize', function(){ if (track.offsetParent) place(currentIndex + off); });
+
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function(entries){
         entries.forEach(function(en){ en.target.classList.toggle('is-visible', en.intersectionRatio >= 0.7); });
@@ -1180,6 +1206,7 @@
     } else {
       slides.forEach(function(el){ el.classList.add('is-visible'); });
     }
+
     var syncThumbs = function(i){
       if (i === currentIndex) return;
       currentIndex = i;
@@ -1192,33 +1219,33 @@
         else if (r > railEl.scrollLeft + railEl.clientWidth) railEl.scrollTo({ left: r - railEl.clientWidth, behavior: 'smooth' });
       }
     };
-    var raf = null;
+
+    var touching = false, settleTimer = null, raf = null;
+    var settle = function(){
+      if (touching || n < 2) return;
+      var w = W(), pos = Math.round(track.scrollLeft / w);
+      if (Math.abs(track.scrollLeft - pos * w) > 2) return; // still moving into place
+      if (pos === 0) place(n);
+      else if (pos === n + 1) place(1);
+    };
     track.addEventListener('scroll', function(){
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(settle, 140);
       if (raf) return;
       raf = requestAnimationFrame(function(){
         raf = null;
-        var w = track.clientWidth || 1;
-        syncThumbs(Math.max(0, Math.min(n - 1, Math.round(track.scrollLeft / w))));
+        var pos = Math.round(track.scrollLeft / W());
+        syncThumbs(n > 1 ? (pos - 1 + n) % n : 0);
       });
     }, { passive: true });
-    var jump = function(i){
-      // Instant move; the fade above turns it into a soft cross-fade.
-      track.style.scrollBehavior = 'auto';
-      track.scrollLeft = i * track.clientWidth;
-      requestAnimationFrame(function(){ track.style.scrollBehavior = ''; });
-    };
-    var tx = 0, ty = 0;
-    track.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
-    track.addEventListener('touchend', function(e){
-      var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2 || n < 2) return;
-      var max = track.scrollWidth - track.clientWidth;
-      if (dx < 0 && track.scrollLeft >= max - 2) jump(0);
-      else if (dx > 0 && track.scrollLeft <= 2) jump(n - 1);
-    }, { passive: true });
+    track.addEventListener('touchstart', function(){ touching = true; clearTimeout(settleTimer); }, { passive: true });
+    var release = function(){ touching = false; clearTimeout(settleTimer); settleTimer = setTimeout(settle, 140); };
+    track.addEventListener('touchend', release, { passive: true });
+    track.addEventListener('touchcancel', release, { passive: true });
+
     thumbBtns.forEach(function(btn, i){
       btn.addEventListener('click', function(){
-        if (track.offsetParent) track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+        if (track.offsetParent) track.scrollTo({ left: (i + off) * W(), behavior: 'smooth' });
       });
     });
   }

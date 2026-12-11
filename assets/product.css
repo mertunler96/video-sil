@@ -1724,6 +1724,7 @@
         scroll-behavior: smooth;
         overscroll-behavior-x: contain;
         scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
     }
     .gallery-track::-webkit-scrollbar { display: none; }
     .gallery-track img {
@@ -1739,6 +1740,7 @@
         transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
     }
     .gallery-track img.is-visible { opacity: 1; visibility: visible; }
+    .gallery-track.no-fade img { transition: none; }
     .gallery-arrow { display: none !important; }
     .gallery-3d { aspect-ratio: 4 / 5; }
 
