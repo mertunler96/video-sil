@@ -1147,34 +1147,105 @@
   if (prevBtn) prevBtn.addEventListener('click', function(){ goTo(currentIndex - 1, -1); });
   if (nextBtn) nextBtn.addEventListener('click', function(){ goTo(currentIndex + 1,  1); });
 
-  // Phones: native swipe track. Keep the thumbnails and the track in step both ways.
+  // Phones: swipe gallery. Our own drag, so we can lock the gesture to one axis
+  // (a sideways swipe never scrolls the page), loop from the last photo back to
+  // the first, and hand over with the soft fade of Shopify's Horizon gallery.
   var track = document.getElementById('gallery-track');
   if (track) {
-    var trackRaf = null;
-    track.addEventListener('scroll', function(){
-      if (trackRaf) return;
-      trackRaf = requestAnimationFrame(function(){
-        trackRaf = null;
-        var w = track.clientWidth || 1;
-        var i = Math.max(0, Math.min(thumbBtns.length - 1, Math.round(track.scrollLeft / w)));
-        if (i === currentIndex) return;
-        currentIndex = i;
-        // Soft hand-over, as in Shopify's Horizon gallery: the outgoing photo fades
-        // out and the incoming one fades in while the track glides.
-        Array.prototype.forEach.call(track.children, function(el, k){ el.classList.toggle('is-current', k === i); });
-        thumbBtns.forEach(function(btn, k){ btn.classList.toggle('active', k === i); });
-        dots.forEach(function(dot, k){ dot.classList.toggle('active', k === i); });
-        var railEl = document.getElementById('gallery-thumbs'), active = thumbBtns[i];
-        if (railEl && active && railEl.scrollWidth > railEl.clientWidth + 4) {
-          var l = active.offsetLeft - railEl.offsetLeft, r = l + active.offsetWidth;
-          if (l < railEl.scrollLeft) railEl.scrollTo({ left: l, behavior: 'smooth' });
-          else if (r > railEl.scrollLeft + railEl.clientWidth) railEl.scrollTo({ left: r - railEl.clientWidth, behavior: 'smooth' });
-        }
-      });
+    var n = thumbBtns.length;
+    var realSlides = Array.prototype.slice.call(track.children);
+    if (n > 1) {
+      var headClone = realSlides[n - 1].cloneNode(true), tailClone = realSlides[0].cloneNode(true);
+      [headClone, tailClone].forEach(function(c){ c.classList.remove('is-current'); c.setAttribute('aria-hidden', 'true'); c.removeAttribute('loading'); });
+      track.insertBefore(headClone, realSlides[0]);
+      track.appendChild(tailClone);
+    }
+    var slides = Array.prototype.slice.call(track.children);
+    var pos = n > 1 ? 1 : 0;
+    var DUR = 460, EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
+    var busy = false;
+    var W = function(){ return (track.parentElement && track.parentElement.clientWidth) || 1; };
+    var realIdx = function(p){ return n > 1 ? (p - 1 + n) % n : 0; };
+    var setX = function(px, animate){
+      track.style.transition = animate ? 'transform ' + DUR + 'ms ' + EASE : 'none';
+      track.style.transform = 'translate3d(' + px + 'px,0,0)';
+    };
+    var markCurrent = function(p){
+      slides.forEach(function(el, k){ el.style.opacity = ''; el.classList.toggle('is-current', k === p); });
+    };
+    var syncThumbs = function(i){
+      currentIndex = i;
+      thumbBtns.forEach(function(btn, k){ btn.classList.toggle('active', k === i); });
+      dots.forEach(function(dot, k){ dot.classList.toggle('active', k === i); });
+      var railEl = document.getElementById('gallery-thumbs'), active = thumbBtns[i];
+      if (railEl && active && railEl.scrollWidth > railEl.clientWidth + 4) {
+        var l = active.offsetLeft - railEl.offsetLeft, r = l + active.offsetWidth;
+        if (l < railEl.scrollLeft) railEl.scrollTo({ left: l, behavior: 'smooth' });
+        else if (r > railEl.scrollLeft + railEl.clientWidth) railEl.scrollTo({ left: r - railEl.clientWidth, behavior: 'smooth' });
+      }
+    };
+    var slideTo = function(p){
+      pos = p;
+      markCurrent(p);
+      setX(-p * W(), true);
+      syncThumbs(realIdx(p));
+      if (n > 1 && (p === 0 || p === n + 1)) {
+        // Landed on a clone: swap to the real photo without any visible change.
+        busy = true;
+        setTimeout(function(){
+          pos = p === 0 ? n : 1;
+          slides.forEach(function(el){ el.style.transition = 'none'; });
+          markCurrent(pos);
+          setX(-pos * W(), false);
+          void track.offsetWidth;
+          slides.forEach(function(el){ el.style.transition = ''; });
+          busy = false;
+        }, DUR + 30);
+      }
+    };
+    setX(-pos * W(), false);
+    window.addEventListener('resize', function(){ setX(-pos * W(), false); });
+
+    var sx = 0, sy = 0, st = 0, dx = 0, lock = null, dragging = false;
+    track.addEventListener('touchstart', function(e){
+      if (busy || n < 2 || e.touches.length > 1) { dragging = false; return; }
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+      dx = 0; lock = null; dragging = true;
     }, { passive: true });
+    track.addEventListener('touchmove', function(e){
+      if (!dragging) return;
+      var mx = e.touches[0].clientX - sx, my = e.touches[0].clientY - sy;
+      if (lock === null) {
+        if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
+        lock = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+        if (lock === 'x') slides.forEach(function(el){ el.style.transition = 'none'; });
+      }
+      if (lock !== 'x') return;
+      if (e.cancelable) e.preventDefault();
+      dx = mx;
+      var w = W(), prog = Math.min(1, Math.abs(dx) / w);
+      setX(-pos * w + dx, false);
+      var cur = slides[pos], nb = slides[pos + (dx < 0 ? 1 : -1)], other = slides[pos + (dx < 0 ? -1 : 1)];
+      if (cur) cur.style.opacity = String(1 - prog * 0.6);
+      if (nb) nb.style.opacity = String(prog);
+      if (other) other.style.opacity = '0';
+    }, { passive: false });
+    var endDrag = function(){
+      if (!dragging) return;
+      dragging = false;
+      if (lock !== 'x') return;
+      var w = W(), v = Math.abs(dx) / Math.max(1, Date.now() - st);
+      var target = pos;
+      if (Math.abs(dx) > w * 0.18 || (v > 0.35 && Math.abs(dx) > 24)) target = pos + (dx < 0 ? 1 : -1);
+      slides.forEach(function(el){ el.style.transition = ''; });
+      slideTo(Math.max(0, Math.min(slides.length - 1, target)));
+    };
+    track.addEventListener('touchend', endDrag);
+    track.addEventListener('touchcancel', endDrag);
+
     thumbBtns.forEach(function(btn, i){
       btn.addEventListener('click', function(){
-        if (track.offsetParent) track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+        if (track.offsetParent && !busy) slideTo(n > 1 ? i + 1 : 0);
       });
     });
   }

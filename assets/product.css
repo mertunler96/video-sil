@@ -1709,26 +1709,20 @@
     .thumbs-more { display: none !important; }
     .gallery-dots { display: none !important; }
 
-    /* Native swipe: the photo follows the finger and snaps to the next one. */
+    /* Swipe gallery: the photo follows the finger, loops, and fades over (JS in product.liquid). */
     .gallery-main #gallery-main-img { display: none; }
     .gallery-track {
         display: flex;
         width: 100%;
         height: 100%;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scroll-snap-type: x mandatory;
-        scroll-behavior: smooth;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
+        touch-action: pan-y;
+        will-change: transform;
     }
-    .gallery-track::-webkit-scrollbar { display: none; }
     .gallery-track img {
         flex: 0 0 100%;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        scroll-snap-align: center;
         user-select: none;
         -webkit-user-drag: none;
         opacity: 0;
