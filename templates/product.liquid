@@ -4,6 +4,19 @@
 {% endfor %}
 
 {%- assign rating_count = product.metafields.reviews.rating_count.value | plus: 0 -%}
+{%- comment -%}
+  The Brook is one mirror in two finishes, sold as two products, so each page
+  shows the reviews of both. Judge.me's own product groups are a paid feature.
+  The structured data below still counts this product's reviews only.
+{%- endcomment -%}
+{%- assign sib = nil -%}{%- assign sib_finish = '' -%}
+{%- if product.handle == 'brook-champagne-gold-wall-mirror' -%}{%- assign sib = all_products['brook-matte-black-wall-mirror'] -%}{%- assign sib_finish = 'matte black' -%}
+{%- elsif product.handle == 'brook-matte-black-wall-mirror' -%}{%- assign sib = all_products['brook-champagne-gold-wall-mirror'] -%}{%- assign sib_finish = 'champagne gold' -%}{%- endif -%}
+{%- assign sib_count = 0 -%}{%- if sib -%}{%- assign sib_count = sib.metafields.reviews.rating_count.value | default: 0 | plus: 0 -%}{%- endif -%}
+{%- assign all_count = rating_count | plus: sib_count -%}
+{%- assign own_avg = product.metafields.reviews.rating.value.rating | default: 0 | times: 1.0 -%}
+{%- assign sib_avg = 0 -%}{%- if sib_count > 0 -%}{%- assign sib_avg = sib.metafields.reviews.rating.value.rating | default: 0 | times: 1.0 -%}{%- endif -%}
+{%- assign all_avg = 0 -%}{%- if all_count > 0 -%}{%- assign all_avg = own_avg | times: rating_count | plus: 0.0 -%}{%- assign sib_sum = sib_avg | times: sib_count -%}{%- assign all_avg = all_avg | plus: sib_sum | divided_by: all_count | round: 2 -%}{%- endif -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org/",
@@ -351,7 +364,10 @@
             invitation. Never render a rating that has not been earned.
           {% endcomment %}
           <div class="pinfo-rating">
-            {% if product.metafields.judgeme.badge %}
+            {% if sib and all_count > 0 %}
+              {%- assign stars_on = all_avg | round -%}
+              <a href="#product-reviews"><div class='jdgm-prev-badge' data-average-rating='{{ all_avg }}' data-number-of-reviews='{{ all_count }}' data-number-of-questions='0'> <span class='jdgm-prev-badge__stars' data-score='{{ all_avg }}' tabindex='0' aria-label='{{ all_avg }} stars' role='button'> {% for i in (1..5) %}<span class='jdgm-star {% if i <= stars_on %}jdgm--on{% else %}jdgm--off{% endif %}'></span>{% endfor %} </span> <span class='jdgm-prev-badge__text'> {{ all_count }} {% if all_count == 1 %}review{% else %}reviews{% endif %} </span> </div></a>
+            {% elsif product.metafields.judgeme.badge %}
               <a href="#product-reviews">{{ product.metafields.judgeme.badge }}</a>
             {% else %}
               <a href="#product-reviews" class="pinfo-rating-empty">Be the first to review this piece</a>
@@ -940,6 +956,7 @@
     reads badly, so ask for the first review instead of implying there are some.
   {%- endcomment -%}
   {%- assign review_count = product.metafields.reviews.rating_count.value | default: 0 | plus: 0 -%}
+  {%- if sib -%}{%- assign review_count = all_count -%}{%- endif -%}
   <section class="reviews-section" id="product-reviews">
     <div class="container">
       <div class="section-header">
@@ -950,6 +967,10 @@
       </div>
       <div class="reviews-clamp" id="reviews-clamp">
       <!-- Start of Judge.me code -->{% assign has_legacy = false %}{% if product.metafields.judgeme.widget.size > 20 %}{% assign has_legacy = true %}{% endif %}<div style='clear:both'></div><div id='judgeme_product_reviews' class='jdgm-widget jdgm-review-widget' data-product-title='{{ product.title | escape }}' data-id='{{ product.id }}' data-product-id='{{ product.id }}' data-widget='review' data-auto-install='false' data-shop-reviews-count='{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}' data-entry-point='review_widget.js' data-entry-key='review-widget/main.js'>{% if has_legacy %}<div class='jdgm-legacy-widget-content' style='display: none;'>{{ product.metafields.judgeme.widget }}</div>{% endif %}</div>{% if product.metafields.judgeme.review_widget_data %}<script>jdgm.data ||= {}; jdgm.data.reviewWidget ||= {}; jdgm.data.reviewWidget[{{ product.id }}] = {{ product.metafields.judgeme.review_widget_data }}</script>{% endif %}<!-- End of Judge.me code -->
+      {%- if sib and sib_count > 0 -%}
+      <p class="reviews-sibling-label">The Brook in {{ sib_finish }}</p>
+      <div style='clear:both'></div><div id='judgeme_product_reviews_sibling' class='jdgm-widget jdgm-review-widget reviews-sibling' data-product-title='{{ sib.title | escape }}' data-id='{{ sib.id }}' data-product-id='{{ sib.id }}' data-widget='review' data-auto-install='false' data-shop-reviews-count='{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}' data-entry-point='review_widget.js' data-entry-key='review-widget/main.js'></div>{% if sib.metafields.judgeme.review_widget_data %}<script>jdgm.data ||= {}; jdgm.data.reviewWidget ||= {}; jdgm.data.reviewWidget[{{ sib.id }}] = {{ sib.metafields.judgeme.review_widget_data }}</script>{% endif %}
+      {%- endif -%}
       </div>
       <button type="button" class="reviews-more" id="reviews-more" hidden>Read all reviews</button>
       <script>
