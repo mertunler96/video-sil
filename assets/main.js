@@ -78,9 +78,9 @@
     (function () {
         var SALE_START = Date.parse('2026-11-17T00:00:00Z');
         var SALE_END   = Date.parse('2026-12-01T00:00:00Z');
-        // Christmas prices window (phase 'xmas'): 9 Dec 14:00 to 18 Dec 23:59:59 GMT
+        // Christmas prices window (phase 'xmas'): 9 Dec 14:00 to 24 Dec 23:59:59 GMT (extended on 20 Dec from 18 Dec)
         var XMAS_START = Date.parse('2026-12-09T14:00:00Z');
-        var XMAS_END   = Date.parse('2026-12-19T00:00:00Z');
+        var XMAS_END   = Date.parse('2026-12-25T00:00:00Z');
         var forced = (window.location.search.match(/[?&]bf_now=([^&]+)/) || [])[1];
         forced = forced ? Date.parse(decodeURIComponent(forced)) : NaN;
         var skew = 0;
