@@ -140,7 +140,7 @@
       <p class="ed-kicker">The Journal · {{ kicker }}</p>
       <h1 class="ed-title">{{ article.title }}</h1>
       {%- if article.excerpt != blank -%}<p class="ed-dek">{{ article.excerpt | strip_html }}</p>{%- endif -%}
-      <p class="ed-byline"><span>By the MUNLER studio</span><span>{{ article.published_at | date: '%-d %B %Y' }}</span><span>{{ mins }} min read</span></p>
+      <p class="ed-byline"><span>By MUNLER</span><span>{{ article.published_at | date: '%-d %B %Y' }}</span><span>{{ mins }} min read</span></p>
     </div>
   </header>
 
